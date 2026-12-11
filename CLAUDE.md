@@ -5,6 +5,8 @@ PHP-portfolio (stijl "Zwitsers raster") met beheeromgeving. Live op https://daan
 ## Structuur
 - `site/` — alles wat op de server komt (PHP 8.1+, SQLite). Zie `site/LEESMIJ.md`.
 - `.github/workflows/publiceer.yml` — elke push naar `main` die `site/` raakt, wordt via FTPS geüpload.
+  Claude kan dit bestand niet pushen (geblokkeerd in de sessie-omgeving); wijzigingen eraan geeft Claude aan Daan,
+  die ze zelf via github.com toevoegt.
   Er wordt nooit iets op de server verwijderd; `data/portfolio.sqlite` en `uploads/` op de server blijven staan.
 
 ## Regels voor publiceren
