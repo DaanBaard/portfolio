@@ -1,0 +1,63 @@
+# Portfolio Daan van Veen — portfoliov02
+
+Portfolio in de stijl van "Zwitsers raster" (versie 12), met een eigen beheeromgeving.
+Geen database-server nodig: alles staat in één SQLite-bestand.
+
+## Wat je nodig hebt
+
+- PHP 8.1 of nieuwer, met de extensies `pdo_sqlite` en `fileinfo` (bij vrijwel elke hoster standaard aan)
+- Apache-hosting (de meeste Nederlandse hosters). De `.htaccess`-bestanden schermen de privémappen af.
+  Draait je hosting op Nginx, laat de hoster dan de mappen `data/` en `inc/` blokkeren, en PHP uitzetten in `uploads/`.
+
+## Installeren
+
+1. Upload de **inhoud** van deze map (dus niet de map zelf) naar de webmap van je (sub)domein,
+   bijvoorbeeld `daan.whjdsv.nl`. Neem de verborgen `.htaccess`-bestanden mee.
+   In FileZilla zet je die aan via Server → Verborgen bestanden tonen.
+2. Zorg dat de mappen `data/` en `uploads/` schrijfbaar zijn voor de webserver (rechten 755; lukt dat niet, dan 775).
+3. Open de site in je browser. Bij dit eerste bezoek wordt de database aangemaakt en gevuld met al je teksten.
+4. Open via FTP of het bestandsbeheer van je hoster het bestand `data/INSTALLATIECODE.txt` en kopieer de code.
+5. Ga naar `/beheer/`, vul de code in en kies een wachtwoord van minstens 10 tekens. Het codebestand verdwijnt daarna vanzelf.
+
+## Beheer
+
+- **Inhoud**: alle afdelingen en items in de volgorde van de site.
+  - Met ↑ en ↓ verander je de volgorde.
+  - Met ja/nee bij *Zichtbaar* verberg je iets of zet je het terug.
+  - Bewerken en verwijderen doe je via *Bewerken*.
+- **+ Afdeling**: een nieuwe afdeling met titel, intro, een optionele link en een weergave:
+  - *Lijst*: zoals Games, Apps en Overig.
+  - *Tegels*: zoals Sites; de domeinnaam verschijnt automatisch.
+  - *Blokken*: zoals Onderwijs, met het label boven de titel.
+- **+ Item**: titel, omschrijving, link, een optioneel rood label (bijv. "Materiaal") en optioneel een extra tekstje rechts (bijv. "v1.4").
+  Je kunt ook een afbeelding uploaden (JPG, PNG, WebP of GIF, max. 5 MB). Afbeeldingen zijn te zien bij de weergaven Tegels en Blokken.
+- **Teksten & wachtwoord**: de kop, de intro, de voettekst en de links in de voet (één per regel: `tekst | https://adres`).
+  Hier zet je ook de knop "Beheer" op de site aan of uit, en wijzig je je wachtwoord.
+
+## Wachtwoord kwijt
+
+Zet via FTP een leeg bestand `RESET-WACHTWOORD.txt` in de map `data/` en open `/beheer/`.
+Je krijgt een nieuwe code in `data/INSTALLATIECODE.txt` en stelt opnieuw een wachtwoord in.
+Je inhoud blijft gewoon staan.
+
+## Back-up
+
+Download af en toe:
+- `data/portfolio.sqlite`: alle teksten en instellingen
+- de map `uploads/`: je afbeeldingen
+
+## Bijwerken naar een nieuwe versie
+
+Overschrijf alle bestanden behalve `data/portfolio.sqlite` en de inhoud van `uploads/`.
+
+## Beveiliging in het kort
+
+- Het wachtwoord wordt gehasht opgeslagen.
+- Na 5 foute pogingen wordt inloggen 15 minuten geblokkeerd.
+- Na 2 uur zonder activiteit word je automatisch uitgelogd.
+- Na een wachtwoordwissel zijn alle andere sessies uitgelogd.
+- Alle formulieren zijn beschermd tegen CSRF.
+- Uploads worden gecontroleerd op echt beeldmateriaal en krijgen een willekeurige naam.
+- Links moeten met http(s) beginnen; `javascript:`-links worden geweigerd.
+- De lettertypes staan op je eigen server, dus er gaan geen verzoeken naar Google.
+  Licenties: SIL Open Font License, zie `assets/fonts/`.

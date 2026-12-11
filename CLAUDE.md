@@ -1,0 +1,18 @@
+# Portfolio Daan van Veen
+
+PHP-portfolio (stijl "Zwitsers raster") met beheeromgeving. Live op https://daan.gitaarwinkels.com/.
+
+## Structuur
+- `site/` — alles wat op de server komt (PHP 8.1+, SQLite). Zie `site/LEESMIJ.md`.
+- `.github/workflows/publiceer.yml` — elke push naar `main` die `site/` raakt, wordt via FTPS geüpload.
+  Er wordt nooit iets op de server verwijderd; `data/portfolio.sqlite` en `uploads/` op de server blijven staan.
+
+## Regels voor publiceren
+- **Push nooit naar `main` zonder dat Daan in de chat expliciet toestemming heeft gegeven** voor die specifieke wijziging
+  (een push = live zetten). Vraag het als: "Zal ik dit publiceren naar daan.gitaarwinkels.com?"
+- Test eerst lokaal (`php -S` in `site/`), en bij grotere wijzigingen ook onder Apache vanwege `.htaccess`.
+- Releases: tag elke publicatie als `portfoliovNN` (volgnummer, na portfoliov02 komt portfoliov03).
+  Daan wil daarnaast een zip `portfoliovNN.zip` met een map `portfoliovNN/` erin, net als bij Loof.
+- Commit-tekst in het Nederlands, kort: wat er voor de bezoeker verandert.
+- Inhoud (teksten, items) beheert Daan zelf via /beheer/; die staat in de database op de server, niet in deze repository.
+  Wijzig de seed in `site/inc/bootstrap.php` alleen voor nieuwe installaties.
