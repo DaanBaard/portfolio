@@ -3,9 +3,16 @@
 Options -Indexes
 DirectoryIndex index.php
 
-# Interne mappen nooit via de browser
 <IfModule mod_rewrite.c>
   RewriteEngine On
+
+  # Altijd via https (ook achter een proxy die X-Forwarded-Proto meestuurt)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # Interne mappen nooit via de browser
   RewriteRule ^(inc|data)(/|$) - [F,L]
 </IfModule>
 
