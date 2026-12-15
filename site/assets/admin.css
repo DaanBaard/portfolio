@@ -80,3 +80,62 @@ code { font: 400 14px var(--mono); background: #fff; padding: 1px 4px; }
   .list td.cell-actions { grid-column: 1 / -1; }
   .list .cell-actions .actions { justify-content: flex-start; }
 }
+
+/* ---------------------------------------------------------------- blog-editor */
+.list .badge-live { background: var(--ink); color: var(--paper); }
+.list tr.is-draft b { color: #4a4a4a; }
+
+.article-form { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
+.article-main, .article-side { min-width: 0; }
+.article-side fieldset { background: var(--paper); border: 2px solid var(--ink); margin: 0 0 16px; padding: 14px 16px 6px; }
+.form .title-field { margin-bottom: 12px; }
+.form .title-field input { font-weight: 800; font-size: 32px; line-height: 1.15; letter-spacing: -.02em; padding: 12px 14px; }
+
+.editor-wrap { background: #fff; border: 2px solid var(--ink); }
+.editor-fallback[hidden] { display: none; }
+.editor-fallback { display: block; width: 100%; border: 0; padding: 16px; font: 400 15px/1.5 var(--mono); }
+.editor[hidden], .editor-toolbar[hidden] { display: none; }
+form:not(.has-editor) .editor-toolbar, form:not(.has-editor) .editor { display: none; }
+.editor-status { margin: 0; padding: 8px 14px; border-top: 1px solid var(--ink); }
+.editor-status.is-error { color: var(--red-text); font-weight: 500; }
+
+/* Quill in de huisstijl */
+.editor-wrap .ql-toolbar.ql-snow { position: sticky; top: 0; z-index: 2; background: var(--paper); border: 0; border-bottom: 2px solid var(--ink); padding: 6px 8px; font-family: var(--sans); }
+.editor-wrap .ql-container.ql-snow { border: 0; font-family: var(--sans); font-size: 18px; }
+.editor-wrap .ql-editor { min-height: 460px; padding: 24px 28px 40px; line-height: 1.65; }
+.editor-wrap .ql-editor.ql-blank::before { left: 28px; right: 28px; font-style: normal; color: #767676; }
+.editor-wrap .ql-editor h2 { font-weight: 800; font-size: 30px; line-height: 1.15; margin: 1.2em 0 .4em; }
+.editor-wrap .ql-editor h3 { font-weight: 800; font-size: 23px; line-height: 1.2; margin: 1em 0 .3em; }
+.editor-wrap .ql-editor blockquote { border-left: 4px solid var(--red); padding-left: 16px; }
+.editor-wrap .ql-editor a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--red); }
+.editor-wrap .ql-editor img { border: 1px solid var(--ink); }
+.editor-wrap .ql-editor pre.ql-syntax, .editor-wrap .ql-editor .ql-code-block-container { background: var(--paper); color: var(--ink); border: 1px solid var(--ink); font: 400 15px/1.6 var(--mono); }
+.editor-wrap .ql-snow.ql-toolbar button:hover .ql-stroke, .editor-wrap .ql-snow.ql-toolbar button.ql-active .ql-stroke { stroke: var(--red); }
+.editor-wrap .ql-snow.ql-toolbar button:hover .ql-fill, .editor-wrap .ql-snow.ql-toolbar button.ql-active .ql-fill { fill: var(--red); }
+.editor-wrap .ql-snow.ql-toolbar button.ql-active, .editor-wrap .ql-snow .ql-picker-label.ql-active { color: var(--red); }
+.editor-wrap .ql-snow.ql-toolbar button { width: 34px; height: 32px; padding: 5px 7px; }
+.editor-wrap .ql-snow .ql-picker.ql-header { width: 118px; }
+/* Nederlandse teksten in de editor */
+.editor-wrap .ql-snow .ql-picker.ql-header .ql-picker-label::before,
+.editor-wrap .ql-snow .ql-picker.ql-header .ql-picker-item::before { content: "Tekst"; }
+.editor-wrap .ql-snow .ql-picker.ql-header .ql-picker-label[data-value="2"]::before,
+.editor-wrap .ql-snow .ql-picker.ql-header .ql-picker-item[data-value="2"]::before { content: "Kop"; }
+.editor-wrap .ql-snow .ql-picker.ql-header .ql-picker-label[data-value="3"]::before,
+.editor-wrap .ql-snow .ql-picker.ql-header .ql-picker-item[data-value="3"]::before { content: "Tussenkop"; }
+.editor-wrap .ql-snow .ql-tooltip { border: 2px solid var(--ink); border-radius: 0; box-shadow: 4px 4px 0 var(--ink); color: var(--ink); font-family: var(--sans); z-index: 3; }
+.editor-wrap .ql-snow .ql-tooltip::before { content: "Link:"; }
+.editor-wrap .ql-snow .ql-tooltip[data-mode="link"]::before { content: "Link naar:"; }
+.editor-wrap .ql-snow .ql-tooltip a.ql-action::after { content: "Bewerken"; }
+.editor-wrap .ql-snow .ql-tooltip a.ql-remove::before { content: "Weghalen"; }
+.editor-wrap .ql-snow .ql-tooltip.ql-editing a.ql-action::after { content: "Opslaan"; }
+.editor-wrap .ql-snow .ql-tooltip input[type=text] { border: 2px solid var(--ink); border-radius: 0; height: 32px; font: inherit; }
+.editor-wrap .ql-snow a { color: var(--ink); }
+
+
+@media (max-width: 1000px) {
+  .article-form { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .form .title-field input { font-size: 24px; }
+  .editor-wrap .ql-editor { padding: 16px; min-height: 320px; }
+}

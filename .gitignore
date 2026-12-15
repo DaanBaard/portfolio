@@ -1,0 +1,7 @@
+# Inhoud van de server hoort niet in de repository
+site/data/*
+!site/data/.htaccess
+!site/data/index.php
+site/uploads/*
+!site/uploads/.htaccess
+!site/uploads/index.php

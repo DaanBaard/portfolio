@@ -3,7 +3,6 @@ declare(strict_types=1);
 require __DIR__ . '/inc/bootstrap.php';
 
 $sections = sections();
-$footerLinks = parse_links(setting('footer_links'));
 
 // Kop: regels uit de instelling, een punt aan het eind wordt rood.
 $heroRaw = rtrim(setting('hero_title', 'Daan van Veen.'));
@@ -12,32 +11,11 @@ if ($heroDot) {
     $heroRaw = substr($heroRaw, 0, -1);
 }
 $heroLines = array_map('e', preg_split('/\R/', $heroRaw) ?: []);
-?><!doctype html>
-<html lang="nl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?= e(setting('site_title')) ?></title>
-<meta name="description" content="<?= e(setting('meta_description')) ?>">
-<link rel="preload" href="assets/fonts/inter-tight-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=2">
-</head>
-<body>
-<a class="skip" href="#inhoud">Naar de inhoud</a>
-<div class="page">
 
-<header class="top">
-  <span class="top-name"><?= e(setting('header_name')) ?></span>
-  <span class="top-sub"><?= e(setting('header_sub')) ?></span>
-  <nav class="top-nav" aria-label="Afdelingen">
-    <?php foreach ($sections as $i => $s): ?>
-      <a href="#<?= e($s['slug']) ?>"><?= sprintf('%02d', $i + 1) ?> <?= e($s['title']) ?></a>
-    <?php endforeach; ?>
-  </nav>
-  <?php if (setting('show_admin_link', '1') === '1'): ?>
-    <a class="top-admin" href="beheer/">Beheer</a>
-  <?php endif; ?>
-</header>
+require __DIR__ . '/inc/layout.php';
+page_start(setting('site_title'), setting('meta_description'));
+site_header($sections);
+?>
 
 <section class="hero">
   <h1><?= implode('<br>', $heroLines) ?><?php if ($heroDot): ?><span class="dot">.</span><?php endif; ?></h1>
@@ -61,7 +39,14 @@ $heroLines = array_map('e', preg_split('/\R/', $heroRaw) ?: []);
     <?php endif; ?>
   </div>
 
-  <?php if (!$items): ?>
+  <?php if ($s['layout'] === 'blog'): $posts = published_posts(BLOG_HOME_COUNT); ?>
+    <div class="sec-body">
+      <?php if (!$posts): ?>
+        <p class="sec-empty">Nog geen artikelen. Het eerste is onderweg.</p>
+      <?php else: post_rows($posts); endif; ?>
+    </div>
+
+  <?php elseif (!$items): ?>
     <p class="sec-empty">Hier komt binnenkort iets. Echt.</p>
 
   <?php elseif ($s['layout'] === 'tegels'): ?>
@@ -115,15 +100,4 @@ $heroLines = array_map('e', preg_split('/\R/', $heroRaw) ?: []);
 <?php endforeach; ?>
 </main>
 
-<footer class="foot">
-  <span class="foot-text"><?= e(setting('footer_text')) ?></span>
-  <span class="foot-links">
-    <?php foreach ($footerLinks as $l): ?>
-      <a href="<?= e($l['url']) ?>" rel="me noopener"><?= e($l['label']) ?></a>
-    <?php endforeach; ?>
-  </span>
-</footer>
-
-</div>
-</body>
-</html>
+<?php page_end();

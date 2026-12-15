@@ -34,6 +34,19 @@ Geen database-server nodig: alles staat in één SQLite-bestand.
 - **Teksten & wachtwoord**: de kop, de intro, de voettekst en de links in de voet (één per regel: `tekst | https://adres`).
   Hier zet je ook de knop "Beheer" op de site aan of uit, en wijzig je je wachtwoord.
 
+## Blog
+
+- **Beheer → Blog → + Nieuw artikel**.
+  - Typ je tekst of plak hem rechtstreeks uit Word of Google Docs. Koppen, vet, schuin, lijsten, links en citaten gaan mee; kleuren en lettertypes niet, zodat alles in de huisstijl blijft.
+  - Afbeeldingen voeg je toe met de afbeeldingsknop, of je plakt of sleept ze in de tekst. Ze komen dan op je eigen server terecht.
+  - Plaatjes uit Google Docs staan vaak nog op een server van Google; de editor waarschuwt dan. Sla zo'n plaatje op en sleep het opnieuw in de tekst.
+- **Status**:
+  - *Concept* is alleen voor jou zichtbaar, via de knop Voorbeeld.
+  - *Gepubliceerd* staat meteen online. Kies je een datum in de toekomst, dan verschijnt het artikel pas op dat moment.
+- Artikelen staan op `/blog/titel-van-het-artikel`. De laatste 5 verschijnen automatisch in de afdeling Blog op de homepage.
+- Er is ook een RSS-feed op `/blog/rss.php`.
+- Ctrl+S (of Cmd+S op een Mac) slaat op. Verlaat je de pagina met onopgeslagen wijzigingen, dan waarschuwt je browser.
+
 ## Wachtwoord kwijt
 
 Zet via FTP een leeg bestand `RESET-WACHTWOORD.txt` in de map `data/` en open `/beheer/`.

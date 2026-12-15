@@ -15,7 +15,9 @@ const LAYOUTS = [
     'lijst'   => 'Lijst (titel · omschrijving · extra)',
     'tegels'  => 'Tegels (twee kolommen, met domeinnaam)',
     'blokken' => 'Blokken (label boven de titel)',
+    'blog'    => 'Blog (laatste artikelen, automatisch)',
 ];
+const BLOG_HOME_COUNT = 5;   // aantal artikelen in de blogafdeling op de homepage
 
 mb_internal_encoding('UTF-8');
 date_default_timezone_set('Europe/Amsterdam');
@@ -87,13 +89,41 @@ CREATE TABLE IF NOT EXISTS settings (
     key   TEXT PRIMARY KEY,
     value TEXT NOT NULL DEFAULT ''
 );
+CREATE TABLE IF NOT EXISTS posts (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    slug         TEXT NOT NULL UNIQUE,
+    title        TEXT NOT NULL,
+    excerpt      TEXT NOT NULL DEFAULT '',
+    body         TEXT NOT NULL DEFAULT '',
+    cover        TEXT NOT NULL DEFAULT '',
+    status       TEXT NOT NULL DEFAULT 'concept',
+    published_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime')),
+    created_at   TEXT NOT NULL DEFAULT (datetime('now', 'localtime')),
+    updated_at   TEXT NOT NULL DEFAULT (datetime('now', 'localtime'))
+);
+CREATE INDEX IF NOT EXISTS idx_posts_pub ON posts(status, published_at);
 CREATE TABLE IF NOT EXISTS login_attempts (
     ip       TEXT PRIMARY KEY,
     attempts INTEGER NOT NULL DEFAULT 0,
     last_at  INTEGER NOT NULL DEFAULT 0
 );
 SQL);
+
+    // portfoliov04: blogafdeling toevoegen aan bestaande installaties (één keer).
+    $done = $pdo->query("SELECT value FROM settings WHERE key = 'migration_blog'")->fetchColumn();
+    $hasSections = (int) $pdo->query('SELECT COUNT(*) FROM sections')->fetchColumn() > 0;
+    if ($done === false && $hasSections) {
+        $exists = $pdo->query("SELECT COUNT(*) FROM sections WHERE slug = 'blog'")->fetchColumn();
+        if (!(int) $exists) {
+            $sort = (int) $pdo->query('SELECT COALESCE(MAX(sort), 0) FROM sections')->fetchColumn() + 10;
+            $pdo->prepare('INSERT INTO sections(slug, title, intro, link_url, link_label, layout, red_number, sort) VALUES(?,?,?,?,?,?,?,?)')
+                ->execute(['blog', 'Blog', BLOG_INTRO, 'blog/', 'Alle artikelen', 'blog', 0, $sort]);
+        }
+        $pdo->exec("INSERT OR REPLACE INTO settings(key, value) VALUES('migration_blog', '1')");
+    }
 }
+
+const BLOG_INTRO = 'Artikelen over onderwijs, bouwen en wat er verder in me opkomt.';
 
 function seed(PDO $pdo): void
 {
@@ -107,6 +137,7 @@ function seed(PDO $pdo): void
         'footer_text'      => 'Gezet in Inter Tight en IBM Plex Mono. Uitgelijnd op 12 kolommen. Metal stond aan.',
         'footer_links'     => 'LinkedIn | https://www.linkedin.com/in/daan-van-veen-67892127/',
         'show_admin_link'  => '1',
+        'migration_blog'   => '1',
         'admin_hash'       => '',
         // Eenmalige code om het beheerwachtwoord in te stellen. Staat ook in data/INSTALLATIECODE.txt
         // (alleen via FTP of het hostingpaneel te lezen), zodat niemand anders je beheer kan claimen.
@@ -151,6 +182,7 @@ function seed(PDO $pdo): void
             ['Loof Notes', 'Eigen notitie-app in Keep-stijl', 'https://notes.gitaarwinkels.com/', '', ''],
             ['Teams groep generator', 'Groepschat met veel mensen tegelijk', 'https://whjdsv.nl/teamschat/', '', ''],
         ]],
+        ['blog', 'Blog', BLOG_INTRO, 'blog/', 'Alle artikelen', 'blog', 0, []],
     ];
 
     $insS = $pdo->prepare('INSERT INTO sections(slug, title, intro, link_url, link_label, layout, red_number, sort) VALUES(?,?,?,?,?,?,?,?)');
@@ -216,6 +248,10 @@ function safe_url(string $url): string
     // "voorbeeld.nl/pad" zonder protocol: maak er https van.
     if (preg_match('~^[a-z0-9][a-z0-9.-]*\.[a-z]{2,}(/[^\s]*)?$~i', $url)) {
         return 'https://' . $url;
+    }
+    // Relatief pad op de eigen site, zoals "blog/".
+    if (preg_match('~^[a-z0-9][a-z0-9_/-]*/?(\?[^\s:]*)?$~i', $url)) {
+        return $url;
     }
     return '';
 }
@@ -294,4 +330,102 @@ function next_sort(string $table, ?int $sectionId = null): int
         $st = db()->query('SELECT COALESCE(MAX(sort), 0) FROM sections');
     }
     return (int) $st->fetchColumn() + 10;
+}
+
+/* --------------------------------------------------------------------- blog */
+
+/** Pad van de site-root zoals de browser hem ziet, altijd eindigend op "/". */
+function site_path(): string
+{
+    static $path = null;
+    if ($path !== null) {
+        return $path;
+    }
+    $script = str_replace('\\', '/', (string) ($_SERVER['SCRIPT_NAME'] ?? '/index.php'));
+    $file = realpath((string) ($_SERVER['SCRIPT_FILENAME'] ?? '')) ?: '';
+    $root = realpath(APP_ROOT) ?: APP_ROOT;
+    $rel = $file !== '' && str_starts_with($file, $root) ? str_replace('\\', '/', substr($file, strlen($root))) : '/' . basename($script);
+    $prefix = str_ends_with($script, $rel) ? substr($script, 0, -strlen($rel)) : rtrim(dirname($script), '/');
+    return $path = rtrim($prefix, '/') . '/';
+}
+
+/** Volledige URL (voor RSS en deel-links). */
+function site_url(string $path = ''): string
+{
+    $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+    $host = preg_replace('/[^A-Za-z0-9.:-]/', '', (string) ($_SERVER['HTTP_HOST'] ?? 'localhost'));
+    return ($https ? 'https' : 'http') . '://' . $host . site_path() . ltrim($path, '/');
+}
+
+/** Huidige tijd in Nederlandse tijd, in het formaat van de database. */
+function now_local(): string
+{
+    return date('Y-m-d H:i:s');
+}
+
+function nl_date(string $datetime, bool $withYear = true): string
+{
+    $months = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+    $t = strtotime($datetime) ?: time();
+    return (int) date('j', $t) . ' ' . $months[(int) date('n', $t) - 1] . ($withYear ? ' ' . date('Y', $t) : '');
+}
+
+function plain_text(string $html): string
+{
+    $text = html_entity_decode(strip_tags(preg_replace('~<(/p|br|/h[1-6]|/li|/blockquote)[^>]*>~i', ' $0', $html) ?? ''), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    return trim(preg_replace('/\s+/u', ' ', $text) ?? '');
+}
+
+function make_excerpt(string $html, int $max = 180): string
+{
+    $text = plain_text($html);
+    if (mb_strlen($text) <= $max) {
+        return $text;
+    }
+    $cut = mb_substr($text, 0, $max);
+    $space = mb_strrpos($cut, ' ');
+    return rtrim(mb_substr($cut, 0, $space ?: $max), " ,.;:-—") . '…';
+}
+
+function reading_minutes(string $html): int
+{
+    $words = count(preg_split('/\s+/u', plain_text($html), -1, PREG_SPLIT_NO_EMPTY) ?: []);
+    return max(1, (int) round($words / 200));
+}
+
+/** Gepubliceerde artikelen, nieuwste eerst. Artikelen met een datum in de toekomst wachten tot die datum. */
+function published_posts(?int $limit = null): array
+{
+    $sql = "SELECT * FROM posts WHERE status = 'gepubliceerd' AND published_at <= ? ORDER BY published_at DESC, id DESC";
+    if ($limit !== null) {
+        $sql .= ' LIMIT ' . max(1, $limit);
+    }
+    $st = db()->prepare($sql);
+    $st->execute([now_local()]);
+    return $st->fetchAll();
+}
+
+function post_by_slug(string $slug): ?array
+{
+    $st = db()->prepare("SELECT * FROM posts WHERE slug = ? AND status = 'gepubliceerd' AND published_at <= ?");
+    $st->execute([$slug, now_local()]);
+    return $st->fetch() ?: null;
+}
+
+function post(int $id): ?array
+{
+    $st = db()->prepare('SELECT * FROM posts WHERE id = ?');
+    $st->execute([$id]);
+    return $st->fetch() ?: null;
+}
+
+function post_url(array $p): string
+{
+    return site_path() . 'blog/' . rawurlencode($p['slug']);
+}
+
+/** Artikeltekst uit de database klaarmaken voor de browser: afbeeldingen uit /uploads krijgen het juiste pad. */
+function render_body(string $html): string
+{
+    return preg_replace('~(<img[^>]*\ssrc=")uploads/~i', '$1' . site_path() . 'uploads/', $html) ?? $html;
 }

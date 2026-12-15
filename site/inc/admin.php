@@ -9,7 +9,7 @@ const LOGIN_MAX_ATTEMPTS = 5;
 const LOGIN_LOCK_SECONDS = 900;      // 15 minuten
 const SESSION_IDLE_SECONDS = 7200;   // 2 uur zonder activiteit = uitgelogd
 
-header("Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'");
+header("Content-Security-Policy: default-src 'self'; img-src 'self' data: blob: https:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'");
 header('Cache-Control: no-store');
 
 start_session();
@@ -229,7 +229,7 @@ function delete_image(string $name): void
 
 /* -------------------------------------------------------------- opmaak */
 
-function admin_head(string $title, bool $nav = true): void
+function admin_head(string $title, bool $nav = true, string $extraHead = ''): void
 {
     $flashes = take_flashes();
     ?><!doctype html>
@@ -239,9 +239,10 @@ function admin_head(string $title, bool $nav = true): void
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title><?= e($title) ?> — Beheer</title>
-<link rel="stylesheet" href="../assets/style.css?v=2">
-<link rel="stylesheet" href="../assets/admin.css?v=2">
-<script src="../assets/admin.js?v=2" defer></script>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<link rel="stylesheet" href="../assets/admin.css?v=5">
+<script src="../assets/admin.js?v=4" defer></script>
+<?= $extraHead ?>
 </head>
 <body class="admin">
 <div class="page">
@@ -251,6 +252,7 @@ function admin_head(string $title, bool $nav = true): void
   <?php if ($nav && is_logged_in()): ?>
   <nav class="top-nav" aria-label="Beheer">
     <a href="index.php">Inhoud</a>
+    <a href="blog.php">Blog</a>
     <a href="sectie.php">+ Afdeling</a>
     <a href="instellingen.php">Teksten &amp; wachtwoord</a>
     <a href="../" target="_blank" rel="noopener">Bekijk site ↗</a>

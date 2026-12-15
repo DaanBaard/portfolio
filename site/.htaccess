@@ -14,6 +14,11 @@ DirectoryIndex index.php
 
   # Interne mappen nooit via de browser
   RewriteRule ^(inc|data)(/|$) - [F,L]
+
+  # Nette adressen voor artikelen: /blog/mijn-artikel → blog/index.php?a=mijn-artikel
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^blog/([A-Za-z0-9-]+)/?$ blog/index.php?a=$1 [L,QSA]
 </IfModule>
 
 # Verborgen en gevoelige bestanden

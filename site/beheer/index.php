@@ -96,12 +96,20 @@ admin_head('Inhoud');
     <div class="actions">
       <?= move_buttons('section', (int) $s['id'], $i === 0, $i === count($all) - 1) ?>
       <a class="btn" href="sectie.php?id=<?= (int) $s['id'] ?>">Bewerken</a>
-      <a class="btn btn-primary" href="item.php?sectie=<?= (int) $s['id'] ?>">+ Item</a>
+      <?php if ($s['layout'] === 'blog'): ?>
+        <a class="btn btn-primary" href="artikel.php">+ Artikel</a>
+      <?php else: ?>
+        <a class="btn btn-primary" href="item.php?sectie=<?= (int) $s['id'] ?>">+ Item</a>
+      <?php endif; ?>
     </div>
   </div>
-  <p class="meta-line"><?= e(LAYOUTS[$s['layout']] ?? $s['layout']) ?> · #<?= e($s['slug']) ?> · <?= count($items) ?> item<?= count($items) === 1 ? '' : 's' ?></p>
+  <p class="meta-line"><?= e(LAYOUTS[$s['layout']] ?? $s['layout']) ?> · #<?= e($s['slug']) ?><?php if ($s['layout'] !== 'blog'): ?> · <?= count($items) ?> item<?= count($items) === 1 ? '' : 's' ?><?php endif; ?></p>
 
-  <?php if ($items): ?>
+  <?php if ($s['layout'] === 'blog'):
+      $nPub = (int) db()->query("SELECT COUNT(*) FROM posts WHERE status = 'gepubliceerd'")->fetchColumn();
+      $nDraft = (int) db()->query("SELECT COUNT(*) FROM posts WHERE status = 'concept'")->fetchColumn(); ?>
+    <p class="hint">Deze afdeling toont automatisch de laatste <?= BLOG_HOME_COUNT ?> artikelen. <?= $nPub ?> gepubliceerd, <?= $nDraft ?> concept<?= $nDraft === 1 ? '' : 'en' ?>. <a href="blog.php">Naar de artikelen →</a></p>
+  <?php elseif ($items): ?>
   <table class="list">
     <thead><tr><th>Titel</th><th>Link</th><th>Zichtbaar</th><th><span class="sr">Acties</span></th></tr></thead>
     <tbody>
