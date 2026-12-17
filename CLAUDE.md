@@ -18,3 +18,10 @@ PHP-portfolio (stijl "Zwitsers raster") met beheeromgeving. Live op https://daan
 - Commit-tekst in het Nederlands, kort: wat er voor de bezoeker verandert.
 - Inhoud (teksten, items) beheert Daan zelf via /beheer/; die staat in de database op de server, niet in deze repository.
   Wijzig de seed in `site/inc/bootstrap.php` alleen voor nieuwe installaties.
+
+## Statusoverzicht
+- https://daan.gitaarwinkels.com/status/ toont per site: online, versie (uit `versie.json` op de live site) en de datum van de
+  laatste commit op main in de map van die site. De lijst met sites staat in `site/inc/status.php` (STATUS_SITES).
+- Bij elke nieuwe versie van een site: werk `versie.json` in de map van die site bij (`site/` of `subdomeinen/<naam>/`),
+  bij de portfolio ook `APP_VERSION` in `site/inc/bootstrap.php`.
+- Nieuwe site in `subdomeinen/`? Zet er een `versie.json` in en voeg hem toe aan STATUS_SITES.
