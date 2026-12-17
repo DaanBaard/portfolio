@@ -6,7 +6,7 @@
  */
 declare(strict_types=1);
 
-const APP_VERSION = 'portfoliov02';
+const APP_VERSION = 'portfoliov05';
 define('APP_ROOT', dirname(__DIR__));
 define('DATA_DIR', APP_ROOT . '/data');
 define('UPLOAD_DIR', APP_ROOT . '/uploads');
@@ -121,7 +121,36 @@ SQL);
         }
         $pdo->exec("INSERT OR REPLACE INTO settings(key, value) VALUES('migration_blog', '1')");
     }
+
+    // portfoliov05: de Teams-tools en Positief Persona staan nu op de eigen site (map /tools/).
+    // Items die nog naar de oude externe adressen linken, gaan één keer om naar het interne adres.
+    $done = $pdo->query("SELECT value FROM settings WHERE key = 'migration_tools'")->fetchColumn();
+    if ($done === false && $hasSections) {
+        $st = $pdo->prepare('UPDATE items SET url = ?, updated_at = datetime(\'now\') WHERE id = ?');
+        foreach ($pdo->query('SELECT id, url FROM items')->fetchAll() as $it) {
+            $new = internal_tool_url((string) $it['url']);
+            if ($new !== null) {
+                $st->execute([$new, $it['id']]);
+            }
+        }
+        $pdo->exec("INSERT OR REPLACE INTO settings(key, value) VALUES('migration_tools', '1')");
+    }
 }
+
+/** Oude externe adressen van de tools → het pad op deze site, of null als het geen tool-adres is. */
+function internal_tool_url(string $url): ?string
+{
+    $key = strtolower(rtrim(preg_replace('~^https?://(www\.)?~i', '', trim($url)) ?? '', '/'));
+    return TOOL_URL_MAP[$key] ?? null;
+}
+
+const TOOL_URL_MAP = [
+    'whjdsv.nl/teamschat'                                    => 'tools/teamschat/',
+    'whjdsv.nl/teamschat/index.html'                         => 'tools/teamschat/',
+    'whjdsv.nl/teamslink'                                    => 'tools/teamslink/',
+    'whjdsv.nl/teamslink/index.html'                         => 'tools/teamslink/',
+    'onderwijs.whjdsv.nl/uploads/positief-persona-formulier.html' => 'tools/positief-persona/',
+];
 
 const BLOG_INTRO = 'Artikelen over onderwijs, bouwen en wat er verder in me opkomt.';
 
@@ -138,6 +167,7 @@ function seed(PDO $pdo): void
         'footer_links'     => 'LinkedIn | https://www.linkedin.com/in/daan-van-veen-67892127/',
         'show_admin_link'  => '1',
         'migration_blog'   => '1',
+        'migration_tools'  => '1',
         'admin_hash'       => '',
         // Eenmalige code om het beheerwachtwoord in te stellen. Staat ook in data/INSTALLATIECODE.txt
         // (alleen via FTP of het hostingpaneel te lezen), zodat niemand anders je beheer kan claimen.
@@ -166,8 +196,8 @@ function seed(PDO $pdo): void
         ]],
         ['apps', 'Apps', '', 'https://daanbaard.github.io/apps/', 'daanbaard.github.io/apps', 'lijst', 0, [
             ['Vergaderkostenteller', 'Toont live wat een vergadering kost. Ontworpen voor het moment waarop iemand "even rondje langs de velden" zegt.', 'https://daanbaard.github.io/apps/vergaderkosten/', '', ''],
-            ['Teamsgenerator', 'Een Teams-groepschat met de hele klas in één keer.', 'https://whjdsv.nl/teamschat/', '', ''],
-            ['Teamslink', 'Deeplink naar de planningsassistent', 'https://whjdsv.nl/teamslink/', '', ''],
+            ['Teamsgenerator', 'Een Teams-groepschat met de hele klas in één keer.', 'tools/teamschat/', '', ''],
+            ['Teamslink', 'Deeplink naar de planningsassistent', 'tools/teamslink/', '', ''],
         ]],
         ['sites', 'Sites', 'Websites die live staan en echte bezoekers hebben.', '', '', 'tegels', 1, [
             ['Het Talentpunt', 'Coaching bij hoogbegaafdheid, Alkmaar en Heerhugowaard', 'https://hettalentpunt.nl/', '', ''],
@@ -176,11 +206,11 @@ function seed(PDO $pdo): void
             ['Waar heb je dat shirt vandaan?', 'Shirts voor en door onderwijsmensen', 'https://whjdsv.nl/', '', ''],
         ]],
         ['onderwijs', 'Onderwijs', 'Een overzicht van de lessen, workshops en materialen die ik verzorg.', '', '', 'blokken', 0, [
-            ['Positief Persona Pedagogiek', 'Interactief formulier waarmee leerlingen hun positieve persona invullen en het resultaat als pdf naar hun docent mailen.', 'https://onderwijs.whjdsv.nl/uploads/positief-persona-formulier.html', 'Materiaal', ''],
+            ['Positief Persona Pedagogiek', 'Interactief formulier waarmee leerlingen hun positieve persona invullen en het resultaat als pdf naar hun docent mailen.', 'tools/positief-persona/', 'Materiaal', ''],
         ]],
         ['overig', 'Overig', 'Tools die ik zelf nodig had.', '', '', 'lijst', 0, [
             ['Loof Notes', 'Eigen notitie-app in Keep-stijl', 'https://notes.gitaarwinkels.com/', '', ''],
-            ['Teams groep generator', 'Groepschat met veel mensen tegelijk', 'https://whjdsv.nl/teamschat/', '', ''],
+            ['Teams groep generator', 'Groepschat met veel mensen tegelijk', 'tools/teamschat/', '', ''],
         ]],
         ['blog', 'Blog', BLOG_INTRO, 'blog/', 'Alle artikelen', 'blog', 0, []],
     ];

@@ -1,0 +1,129 @@
+/* Tools onder /tools/ — zelfde Zwitsers raster als de rest van de site. Laadt ná style.css. */
+
+/* Kop */
+.tool-head { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); padding: 56px 0 48px; border-bottom: 2px solid var(--ink); }
+.tool-head .crumb { grid-column: 1 / -1; }
+.tool-head h1 { grid-column: 1 / span 10; margin: 0; font-weight: 800; font-size: clamp(52px, 8.4vw, 128px); line-height: .88; letter-spacing: -.045em; overflow-wrap: break-word; hyphens: auto; }
+.tool-head .dot { color: var(--red); }
+.tool-intro { grid-column: 1 / span 8; margin: 32px 0 0; font-size: clamp(19px, 1.8vw, 24px); line-height: 1.35; }
+
+/* Werkvlak: formulier links (7 kolommen), uitleg rechts (4 kolommen) */
+.tool { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); padding: 40px 0; border-bottom: 2px solid var(--ink); align-items: start; }
+.tool-form { grid-column: 1 / span 7; display: grid; gap: 24px; min-width: 0; }
+.tool-aside { grid-column: 9 / span 4; border-top: 1px solid var(--ink); }
+.tool-narrow .tool-form, .tool-narrow .pp-done { grid-column: 1 / span 8; }
+
+.aside-block { padding: 14px 0 16px; border-bottom: 1px solid var(--ink); }
+.aside-block h2 { margin: 0 0 6px; font-weight: 800; font-size: 20px; line-height: 1.2; }
+.aside-block p, .aside-block ol { margin: 0 0 8px; font-size: 16px; }
+.aside-block p:last-child, .aside-block ol:last-child { margin-bottom: 0; }
+.aside-block ol { padding-left: 1.2em; }
+.aside-block code { font: 400 14px/1.4 var(--mono); }
+.aside-block .mono-label { overflow-wrap: anywhere; color: #444; }
+.inline-link { font-weight: 800; border-bottom: 2px solid var(--red); }
+
+/* Velden */
+.field { display: grid; gap: 6px; min-width: 0; }
+.field label, .tool-form legend { font: 500 13px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+.field-hint { text-transform: none; letter-spacing: 0; font-weight: 400; color: #555; margin-left: 6px; }
+.field-help { margin: 0; font-size: 16px; line-height: 1.45; max-width: 40em; }
+.field-note { margin: 0; font: 400 13px/1.5 var(--mono); color: #444; }
+.req { color: var(--red-text); }
+
+.tool-form input[type="text"], .tool-form input[type="date"], .tool-form input[type="datetime-local"], .tool-form textarea {
+  width: 100%; margin: 0; padding: 12px 14px;
+  font: 500 17px/1.45 var(--sans); color: var(--ink);
+  background: #fff; border: 2px solid var(--ink); border-radius: 0;
+  -webkit-appearance: none; appearance: none;
+}
+.tool-form textarea { resize: vertical; min-height: 110px; }
+.tool-form input::placeholder, .tool-form textarea::placeholder { color: #8a8a86; }
+.tool-form input:focus, .tool-form textarea:focus { outline: none; border-color: var(--red); box-shadow: 4px 4px 0 var(--ink); }
+.tool-form input:user-invalid, .tool-form textarea:user-invalid { border-color: var(--red); }
+.field-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.field-stats { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; font: 400 13px/1.5 var(--mono); }
+.stat b { font-weight: 500; }
+.stat.is-red { color: var(--red-text); }
+.stat[hidden] { display: none; }
+
+/* Knoppen */
+.tool-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.btn {
+  display: inline-block; padding: 12px 18px; cursor: pointer;
+  font: 500 14px/1.2 var(--mono); color: var(--ink); text-decoration: none;
+  background: var(--paper); border: 2px solid var(--ink); border-radius: 0;
+}
+.btn:hover { background: var(--ink); color: var(--paper); }
+.btn:active { transform: translate(1px, 1px); }
+.btn-primary { background: var(--red); border-color: var(--red); color: #fff; }
+.btn-primary:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+.btn-quiet { border-color: transparent; padding-left: 4px; padding-right: 4px; text-decoration: underline; text-underline-offset: 3px; }
+.btn-quiet:hover { background: none; color: var(--red); }
+.btn:disabled, .btn:disabled:hover { cursor: not-allowed; background: var(--paper); border-color: #b4b3ae; color: #8a8a86; transform: none; }
+
+/* Uitvoer */
+.tool-output { display: grid; gap: 6px; padding-top: 16px; border-top: 1px solid var(--ink); }
+.tool-output .mono-label { margin: 0; text-transform: uppercase; letter-spacing: .04em; }
+.link-box { display: block; padding: 12px 14px; font: 400 13px/1.55 var(--mono); background: #fff; border: 1px dashed var(--ink); overflow-wrap: anywhere; user-select: all; }
+.tool-status { margin: 0; min-height: 1.5em; font: 400 13px/1.5 var(--mono); }
+.tool-status.is-error, .field-note.is-error { color: var(--red-text); }
+.tool-status:empty { min-height: 0; }
+
+/* Credits / licentie */
+.tool-credits { padding: 24px 0 32px; border-bottom: 2px solid var(--ink); }
+.tool-credits > * { max-width: calc(100% * 9 / 12); }
+.tool-credits .mono-label { margin: 0; display: block; }
+.tool-credits a { border-bottom: 1px solid var(--ink); }
+.license { margin-top: 10px; }
+.tool-credits .license summary { cursor: pointer; display: inline-block; border-bottom: 1px solid var(--ink); }
+.license p { font: 400 12px/1.55 var(--mono); color: #444; margin: 10px 0 0; }
+
+/* Positief Persona */
+.pp-identity { display: grid; grid-template-columns: 180px 1fr; gap: 24px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.pp-identity legend { grid-column: 1 / -1; padding: 0; margin-bottom: 14px; }
+.pp-fields { display: grid; gap: 16px; align-content: start; }
+.photo-drop {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  width: 180px; aspect-ratio: 1; overflow: hidden; cursor: pointer; text-align: center;
+  background: #fff; border: 2px dashed var(--ink);
+  font: 400 13px/1.45 var(--mono);
+}
+.photo-drop:hover, .photo-drop.is-over { border-style: solid; border-color: var(--red); }
+.photo-drop.is-missing { border-color: var(--red); background: #fdecea; }
+.photo-drop:focus-within { outline: 3px solid var(--red); outline-offset: 3px; }
+.photo-hint b { font-weight: 500; }
+.photo-preview { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.photo-change { position: absolute; left: 0; right: 0; bottom: 0; padding: 6px 0; background: var(--ink); color: var(--paper); }
+.photo-drop input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.photo-hint[hidden], .photo-preview[hidden], .photo-change[hidden] { display: none; }
+
+.pp-section { padding-top: 20px; border-top: 1px solid var(--ink); }
+.pp-section label { font: 800 24px/1.2 var(--sans); text-transform: none; letter-spacing: -.01em; }
+.pp-section label .mono-label { font-size: 13px; vertical-align: middle; }
+
+.pp-done { display: grid; gap: 16px; justify-items: start; outline: none; }
+.pp-done[hidden], .tool-form[hidden] { display: none; }
+.pp-done h2 { margin: 0; font-weight: 800; font-size: clamp(34px, 4vw, 52px); line-height: 1; letter-spacing: -.025em; }
+.pp-done p, .pp-done ol { margin: 0; max-width: 36em; }
+.pp-done ol { padding-left: 1.3em; line-height: 1.7; }
+.pp-done code { font: 400 15px/1.4 var(--mono); padding: 2px 6px; background: #fff; border: 1px solid var(--ink); }
+
+/* Tablet */
+@media (max-width: 1000px) {
+  .tool-head h1, .tool-intro, .tool-form, .tool-aside, .tool-narrow .tool-form, .tool-narrow .pp-done { grid-column: 1 / -1; }
+  .tool-aside { margin-top: 40px; }
+  .tool-credits > * { max-width: none; }
+}
+
+/* Telefoon */
+@media (max-width: 640px) {
+  .tool-head { padding: 40px 0 32px; }
+  .tool-intro { margin-top: 20px; }
+  .field-pair { grid-template-columns: 1fr; }
+  .pp-identity { grid-template-columns: 1fr; }
+  .photo-drop { width: 160px; }
+  .pp-section label { font-size: 21px; }
+  .tool-actions .btn { flex: 1 1 auto; text-align: center; }
+  .btn-quiet { flex: 0 0 auto !important; }
+}

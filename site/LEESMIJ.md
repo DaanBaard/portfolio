@@ -1,4 +1,4 @@
-# Portfolio Daan van Veen — portfoliov02
+# Portfolio Daan van Veen — portfoliov05
 
 Portfolio in de stijl van "Zwitsers raster" (versie 12), met een eigen beheeromgeving.
 Geen database-server nodig: alles staat in één SQLite-bestand.
@@ -46,6 +46,22 @@ Geen database-server nodig: alles staat in één SQLite-bestand.
 - Artikelen staan op `/blog/titel-van-het-artikel`. De laatste 5 verschijnen automatisch in de afdeling Blog op de homepage.
 - Er is ook een RSS-feed op `/blog/rss.php`.
 - Ctrl+S (of Cmd+S op een Mac) slaat op. Verlaat je de pagina met onopgeslagen wijzigingen, dan waarschuwt je browser.
+
+## Tools op je eigen site
+
+Drie tools draaien nu op je eigen site in plaats van op whjdsv.nl. Alles gebeurt in de browser van de bezoeker;
+er wordt niets naar de server gestuurd of opgeslagen.
+
+- `/tools/teamschat/`: Teams groepschat. Plak e-mailadressen, kies een naam, open de groepschat in Teams.
+- `/tools/teamslink/`: Teamslink. Zet een Teams-afspraak klaar met titel, tijden, deelnemers en beschrijving.
+- `/tools/positief-persona/`: Positief Persona Pedagogiek. Leerlingen vullen het formulier in en downloaden een pdf
+  om naar hun docent te mailen. De pdf wordt gemaakt met jsPDF (MIT-licentie, `assets/vendor/jspdf/`), dat nu op je
+  eigen server staat in plaats van bij cdnjs.
+
+Bij de eerste keer laden na de update zet de site items die nog naar de oude adressen
+(`whjdsv.nl/teamschat/`, `whjdsv.nl/teamslink/` en `onderwijs.whjdsv.nl/uploads/positief-persona-formulier.html`)
+één keer om naar de interne adressen hierboven. Andere items blijven zoals ze zijn. Wil je een tool ergens anders
+laten zien, gebruik dan in het beheer als link bijvoorbeeld `tools/teamschat/`.
 
 ## Wachtwoord kwijt
 
