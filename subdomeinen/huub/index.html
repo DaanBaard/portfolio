@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Huub</title>
+<meta name="description" content="De blokjeswereld van Huub">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='3' fill='%235fb13a'/%3E%3Crect y='3' width='8' height='5' fill='%238a5a33'/%3E%3Crect x='1' y='2' width='1' height='2' fill='%235fb13a'/%3E%3Crect x='5' y='2' width='2' height='2' fill='%235fb13a'/%3E%3Crect x='2' y='5' width='1' height='1' fill='%236b4426'/%3E%3Crect x='6' y='6' width='1' height='1' fill='%236b4426'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="hero">
+<div class="sky" aria-hidden="true">
+  <div class="sun"></div>
+  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+</div>
+
+<header class="top">
+  <h1 class="title" aria-label="Huub">
+    <span>H</span><span>U</span><span>U</span><span>B</span>
+  </h1>
+  <p class="tagline">Welkom in mijn blokjeswereld!</p>
+  <button class="btn" id="daynight" type="button">🌙 Nacht</button>
+</header>
+
+<div class="ground" aria-hidden="true"></div>
+</div>
+
+<main class="world">
+  <section class="panel">
+    <h2>Over mij</h2>
+    <p>Hoi! Ik ben <strong>Huub</strong>. Ik bouw graag dingen van blokjes: huizen, torens, kastelen en geheime gangen onder de grond.</p>
+    <p>Op deze site laat ik zien wat ik leuk vind. Kijk rond en probeer ook de mijn hieronder!</p>
+  </section>
+
+  <section class="panel">
+    <h2>Mijn inventaris</h2>
+    <p class="small">Dingen die ik leuk vind:</p>
+    <ul class="inventory">
+      <li class="slot"><span class="ico">🏰</span><span>Bouwen</span></li>
+      <li class="slot"><span class="ico">⛏️</span><span>Graven</span></li>
+      <li class="slot"><span class="ico">⚽</span><span>Voetbal</span></li>
+      <li class="slot"><span class="ico">🎮</span><span>Gamen</span></li>
+      <li class="slot"><span class="ico">🐶</span><span>Dieren</span></li>
+      <li class="slot"><span class="ico">🍕</span><span>Pizza</span></li>
+      <li class="slot"><span class="ico">🚲</span><span>Fietsen</span></li>
+      <li class="slot"><span class="ico">🎨</span><span>Tekenen</span></li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>De mijn</h2>
+    <p class="small">Klik op een blok om te hakken. Hoe meer schatten, hoe beter!</p>
+    <div class="hud">
+      <span>💎 <b id="gems">0</b></span>
+      <span>🪙 <b id="gold">0</b></span>
+      <span>🪨 <b id="stone">0</b></span>
+      <button class="btn small-btn" id="reset" type="button">Nieuwe mijn</button>
+    </div>
+    <div class="mine" id="mine" role="grid" aria-label="Mijn met blokken"></div>
+    <p class="msg" id="msg" aria-live="polite"></p>
+  </section>
+</main>
+
+<footer class="bottom">
+  <p>Gebouwd blok voor blok · Huub</p>
+</footer>
+
+<script src="assets/script.js"></script>
+</body>
+</html>
