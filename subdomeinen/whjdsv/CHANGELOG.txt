@@ -1,3 +1,10 @@
+v03 (17-12-2026)
+- Shoplinks van de shirts werken weer. Spreadshop gebruikt een nieuw linkformaat
+  (/naam-A<id> in plaats van /naam?idea=<id>); bestaande links worden bij het
+  eerste bezoek automatisch omgezet.
+- "Het stond niet in Magister!" linkt nu naar dat shirt in plaats van naar het
+  Juf?-rompertje.
+
 v02 (17-12-2026)
 - Wachtwoord instellen zonder FTP: bij de eerste keer openen van admin.php kies
   je meteen een wachtwoord, dat op de server wordt opgeslagen. Zodra er een

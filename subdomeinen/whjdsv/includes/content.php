@@ -62,10 +62,10 @@ function default_content(): array
             'text' => 'Hip voor de klas staan is een keuze.',
         ],
         'shirts' => [
-            ['id' => new_id(), 'img' => $old . '2026/01/instafeedbs.avif', 'alt' => 'Een shirt met de tekst: "Dat staat op Brightspace"', 'title' => 'Dat staat op brightspace', 'subtitle' => 'Wat moeten we lezen?', 'colors' => 'Verkrijgbaar in verschillende kleuren', 'rating' => 4, 'link' => 'https://whjdsv.myspreadshop.nl/waar+staat+dat?idea=67e31fba68a0d10bb7bf8893', 'visible' => true],
-            ['id' => new_id(), 'img' => $old . '2026/01/krijgenwedepowerpoint.avif', 'alt' => 'Krijgen we de powerpoint?', 'title' => 'Krijgen we de powerpoint?', 'subtitle' => 'Moet ik aantekeningen maken?', 'colors' => 'Verkrijgbaar in verschillende kleuren', 'rating' => 4, 'link' => 'https://whjdsv.myspreadshop.nl/krijgen+we+ze?idea=67f416197abc094b347eb788', 'visible' => true],
-            ['id' => new_id(), 'img' => $old . '2026/01/instafeed-12.avif', 'alt' => 'Heeft u de cijfers al?', 'title' => 'Heeft u de cijfers al?', 'subtitle' => 'Het is al 2 dagen geleden!', 'colors' => 'Verkrijgbaar in verschillende kleuren', 'rating' => 4, 'link' => 'https://whjdsv.myspreadshop.nl/heeft+u+de+cijfers+al?idea=67e46449da82f57f9c807ccd', 'visible' => true],
-            ['id' => new_id(), 'img' => $old . '2026/01/instafeed-10b.avif', 'alt' => 'Een rompertje voor een baby met de tekst: "Juf?"', 'title' => 'Het stond niet in Magister!', 'subtitle' => 'Ja, dan weet ik dat toch niet', 'colors' => 'Verkrijgbaar in verschillende kleuren', 'rating' => 4, 'link' => 'https://whjdsv.myspreadshop.nl/juf-A67e46449dd2a87164e291bd4?productType=560&sellable=84LoYd9pG5Swog1d0omE-560-10&appearance=1249', 'visible' => true],
+            ['id' => new_id(), 'img' => $old . '2026/01/instafeedbs.avif', 'alt' => 'Een shirt met de tekst: "Dat staat op Brightspace"', 'title' => 'Dat staat op brightspace', 'subtitle' => 'Wat moeten we lezen?', 'colors' => 'Verkrijgbaar in verschillende kleuren', 'rating' => 4, 'link' => 'https://whjdsv.myspreadshop.nl/waar+staat+dat-A67e31fba68a0d10bb7bf8893', 'visible' => true],
+            ['id' => new_id(), 'img' => $old . '2026/01/krijgenwedepowerpoint.avif', 'alt' => 'Krijgen we de powerpoint?', 'title' => 'Krijgen we de powerpoint?', 'subtitle' => 'Moet ik aantekeningen maken?', 'colors' => 'Verkrijgbaar in verschillende kleuren', 'rating' => 4, 'link' => 'https://whjdsv.myspreadshop.nl/krijgen+we+ze-A67f416197abc094b347eb788', 'visible' => true],
+            ['id' => new_id(), 'img' => $old . '2026/01/instafeed-12.avif', 'alt' => 'Heeft u de cijfers al?', 'title' => 'Heeft u de cijfers al?', 'subtitle' => 'Het is al 2 dagen geleden!', 'colors' => 'Verkrijgbaar in verschillende kleuren', 'rating' => 4, 'link' => 'https://whjdsv.myspreadshop.nl/heeft+u+de+cijfers+al-A67e46449da82f57f9c807ccd', 'visible' => true],
+            ['id' => new_id(), 'img' => $old . '2026/01/instafeed-10b.avif', 'alt' => 'Een rompertje voor een baby met de tekst: "Juf?"', 'title' => 'Het stond niet in Magister!', 'subtitle' => 'Ja, dan weet ik dat toch niet', 'colors' => 'Verkrijgbaar in verschillende kleuren', 'rating' => 4, 'link' => 'https://whjdsv.myspreadshop.nl/het+stond+niet+in+magister-A67e46449da82f57f9c807cc3', 'visible' => true],
         ],
         'about' => [
             'label' => 'Over',
@@ -209,7 +209,35 @@ function load_content(): array
         error_log('whjdsv: data/content.json is ongeldig');
         return default_content();
     }
-    return sanitize_content($data);
+    $c = sanitize_content($data);
+    if (fix_shop_links($c)) save_content($c);
+    return $c;
+}
+
+/**
+ * Spreadshop gebruikt geen links meer als /naam?idea=ID maar /naam-AID.
+ * Zet oude links (uit de WordPress-site) eenmalig om, zodat ze weer werken.
+ */
+function fix_shop_links(array &$c): bool
+{
+    $changed = false;
+    $fix = function (string $url, string $title = '') use (&$changed): string {
+        $new = preg_replace('~^(https://whjdsv\.myspreadshop\.nl/)([^/?#]+)\?idea=([0-9a-f]{24})$~i', '$1$2-A$3', $url);
+        // Op de oude site linkte "Het stond niet in Magister!" naar het Juf?-rompertje
+        if (str_starts_with($url, 'https://whjdsv.myspreadshop.nl/juf-A67e46449dd2a87164e291bd4?') && stripos($title, 'magister') !== false) {
+            $new = 'https://whjdsv.myspreadshop.nl/het+stond+niet+in+magister-A67e46449da82f57f9c807cc3';
+        }
+        if ($new !== $url) $changed = true;
+        return $new;
+    };
+    foreach ($c['shirts'] as &$x) $x['link'] = $fix($x['link'], $x['title']);
+    unset($x);
+    foreach ($c['slides'] as &$x) $x['link'] = $fix($x['link']);
+    unset($x);
+    foreach ($c['about']['images'] as &$x) $x['link'] = $fix($x['link']);
+    unset($x);
+    $c['hero']['button_link'] = $fix($c['hero']['button_link']);
+    return $changed;
 }
 
 function save_content(array $c): bool
