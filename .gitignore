@@ -5,3 +5,9 @@ site/data/*
 site/uploads/*
 !site/uploads/.htaccess
 !site/uploads/index.php
+subdomeinen/*/data/*
+!subdomeinen/*/data/.htaccess
+!subdomeinen/*/data/index.php
+subdomeinen/*/uploads/*
+!subdomeinen/*/uploads/.htaccess
+!subdomeinen/*/uploads/index.php

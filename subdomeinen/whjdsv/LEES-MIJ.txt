@@ -1,0 +1,77 @@
+whjdsv.nl — eenvoudige site met beheer (versie v02)
+====================================================
+
+Wat is dit?
+-----------
+Een vervanging voor de WordPress-site whjdsv.nl: dezelfde pagina en uitstraling,
+maar als een paar PHP-bestanden zonder database. Alle teksten, foto's en shirts
+pas je aan via /admin.php.
+
+Nodig: PHP 8.0 of nieuwer (met de extensie fileinfo, standaard aanwezig) en
+Apache-hosting (voor de .htaccess-bestanden die data/ afschermen).
+
+
+Installeren (eerste keer)
+-------------------------
+1. Upload de inhoud van deze map naar de map van je (sub)domein,
+   bijvoorbeeld /whjdsv.gitaarwinkels.com/.
+2. Zorg dat de mappen data/ en uploads/ schrijfbaar zijn voor PHP
+   (meestal is dat al zo; anders rechten 755 of 775).
+3. Open https://jouwdomein/admin.php en kies meteen een wachtwoord
+   (min. 10 tekens). Dit kan alleen zolang er nog geen wachtwoord is, dus doe
+   het direct na het uploaden. Daarna log je ermee in.
+4. Ga naar Back-up → "Afbeeldingen overnemen". De foto's staan nu nog op de oude
+   WordPress-site; dit kopieert ze naar uploads/. Doe dit vóórdat je WordPress weghaalt.
+
+Bij de eerste keer openen wordt data/content.json aangemaakt met alle teksten
+van de oude site.
+
+
+Een nieuwe versie installeren
+-----------------------------
+- Download eerst een back-up in het beheer (Back-up → Back-up downloaden).
+- Upload alleen de codebestanden. De mappen data/ en uploads/ op de server
+  NIET overschrijven of verwijderen: daar staan je inhoud, je wachtwoord en je foto's.
+  (In de zip zitten in die mappen alleen beveiligingsbestanden, dus overschrijven
+  van de map kan geen kwaad zolang je niets verwijdert.)
+- Via GitHub (publiceer.yml) gaat dit automatisch goed: er wordt nooit iets
+  op de server verwijderd.
+
+
+Wat staat waar
+--------------
+index.php              de site zelf (één pagina)
+admin.php              beheer (inloggen, teksten, foto's, shirts, back-up)
+config.php             instellingen (mappen, oude domein, max. uploadgrootte)
+api/                   opslaan, uploaden, back-up, afbeeldingen overnemen
+includes/              PHP-hulpcode (afgeschermd)
+assets/                opmaak, scripts, lettertypes (Bebas Neue, Poppins), favicon
+data/content.json      alle inhoud (wordt aangemaakt; afgeschermd)
+data/content.vorige.json  de versie van vóór de laatste keer opslaan
+data/wachtwoord.php    je wachtwoord (versleuteld; wordt aangemaakt op admin.php)
+uploads/               geüploade foto's
+
+
+Wachtwoord vergeten?
+--------------------
+Verwijder via FTP het bestand data/wachtwoord.php en open admin.php:
+je kunt dan een nieuw wachtwoord instellen. Wijzigen kan altijd in het beheer
+onder "Wachtwoord".
+
+Na 5 foute pogingen wordt inloggen 10 minuten geblokkeerd voor dat IP-adres.
+
+
+Wat kun je in het beheer aanpassen?
+-----------------------------------
+Algemeen   naam van de site, omschrijving voor Google, de drie teksten in de
+           bovenbalk, link naar de shop, Facebook, Instagram, e-mail, website
+Bovenaan   kop, tekst en knop; de wisselende foto's rechtsboven (toevoegen,
+           volgorde, onderschrift, link)
+Shirts     kop en tekst boven de shirts; per shirt foto, titel, ondertitel,
+           kleurenregel, sterren, shoplink; volgorde; zichtbaar/verborgen
+Over       kopjes, tekst, twee blokjes en de drie foto's
+Onderaan   teksten in de footer
+Back-up    downloaden, terugzetten, foto's van de oude site overnemen
+Wachtwoord wijzigen
+
+Ctrl+S (of Cmd+S) slaat op.

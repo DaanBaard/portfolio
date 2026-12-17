@@ -1,0 +1,22 @@
+v02 (17-12-2026)
+- Wachtwoord instellen zonder FTP: bij de eerste keer openen van admin.php kies
+  je meteen een wachtwoord, dat op de server wordt opgeslagen. Zodra er een
+  wachtwoord is, is dat scherm dicht.
+- Wachtwoord wijzigen in het beheer (tab Wachtwoord).
+- generate_password.php is niet meer nodig en verwijderd.
+- De site maakt de beveiligingsbestanden in data/ en uploads/ zelf aan als ze
+  ontbreken (bijvoorbeeld bij publiceren via een workflow die die mappen overslaat).
+
+v01 (17-12-2026)
+- Eerste versie: nabouw van whjdsv.nl (WordPress-thema "T Shirt Printing") als
+  één PHP-pagina met dezelfde kleuren, lettertypes, golven, slider, shirts,
+  Over-blok en footer.
+- Beheer op admin.php: alle teksten, links, foto's, shirts (volgorde, verbergen)
+  en de wisselende foto's bovenaan.
+- Inhoud in data/content.json (geen database), vorige versie wordt bewaard.
+- Foto's uploaden (grote foto's worden in de browser verkleind), of een
+  bestaande URL gebruiken.
+- Knop om alle foto's van de oude WordPress-site naar uploads/ te kopiëren.
+- Back-up downloaden en terugzetten.
+- Wachtwoord in data/wachtwoord.php, zodat updates het nooit overschrijven.
+- Lettertypes staan op de eigen server (geen Google Fonts, geen cookies).
