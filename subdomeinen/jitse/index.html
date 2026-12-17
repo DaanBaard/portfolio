@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jitse</title>
+  <meta name="claude:search" content="Persoonlijke website van Jitse in een blokkerige pixelstijl, met een lucht vol wolken en een titel van grasblokjes. Je hakt blokken uit de grond en bouwt er een bouwwerk mee op een raster. Lijkt op een zandbak-bouwspel in retro 8-bitstijl, met dag- en nachtstand.">
+  <meta name="description" content="De blokjeswereld van Jitse: hak blokken uit de grond en bouw er je eigen bouwwerk mee.">
+  <meta name="theme-color" content="#7cc4ff">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css?v=1">
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <div class="sun"></div>
+    <div class="stars"></div>
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+  </div>
+
+  <header class="top">
+    <a class="logo" href="#start" aria-label="Jitse, naar boven">
+      <span class="logo-block" aria-hidden="true"></span> Jitse
+    </a>
+    <nav aria-label="Hoofdmenu">
+      <a href="#over">Over mij</a>
+      <a href="#hakken">Hakken</a>
+      <a href="#bouwen">Bouwen</a>
+    </nav>
+    <button class="btn btn-small" id="dagnacht" type="button" aria-pressed="false">Nacht</button>
+  </header>
+
+  <main id="start">
+    <section class="hero">
+      <h1 class="sr-only">Jitse</h1>
+      <div class="pixel-title" id="pixelTitle" aria-hidden="true"></div>
+      <p class="tagline">Welkom in mijn blokjeswereld!</p>
+      <div class="hero-buttons">
+        <a class="btn" href="#hakken">Begin met hakken</a>
+        <a class="btn btn-stone" href="#bouwen">Ga bouwen</a>
+      </div>
+    </section>
+
+    <section class="panel" id="over">
+      <h2><span class="icon" data-block="hout" aria-hidden="true"></span> Over mij</h2>
+      <p>Hoi, ik ben <strong>Jitse</strong>! Dit is mijn eigen plek op internet, helemaal gemaakt van blokjes.</p>
+      <p>Hieronder kun je blokken uit de grond hakken. Met die blokken bouw je daarna je eigen bouwwerk. Je bouwwerk blijft bewaard, ook als je de pagina sluit.</p>
+    </section>
+
+    <section class="panel" id="hakken">
+      <h2><span class="icon" data-block="steen" aria-hidden="true"></span> Hakken</h2>
+      <p>Klik of tik op een blok tot het breekt. Steen is harder dan aarde, en kristal is het hardst van allemaal.</p>
+      <div class="mine-wrap">
+        <canvas id="mijn" class="pixel" aria-label="Grond om blokken uit te hakken" role="img"></canvas>
+      </div>
+      <div class="row">
+        <button class="btn btn-stone btn-small" id="nieuweGrond" type="button">Nieuwe grond</button>
+        <span class="melding" id="hakMelding" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="panel" id="bouwen">
+      <h2><span class="icon" data-block="baksteen" aria-hidden="true"></span> Bouwen</h2>
+      <p>Kies een blok in je balk en klik op een leeg vakje om het te plaatsen. Klik op een geplaatst blok om het terug te pakken. Op een toetsenbord kies je een blok met de cijfers 1 tot 9.</p>
+      <div class="build-wrap">
+        <canvas id="bouw" class="pixel" aria-label="Bouwveld" role="img"></canvas>
+      </div>
+      <div class="row">
+        <button class="btn btn-stone btn-small" id="leegmaken" type="button">Alles terugpakken</button>
+        <span class="melding" id="bouwMelding" aria-live="polite"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ground-footer">
+    <p>&copy; <span id="jaar"></span> Jitse</p>
+  </footer>
+
+  <div class="hotbar" id="hotbar" role="toolbar" aria-label="Blokken"></div>
+
+  <script src="assets/app.js?v=1"></script>
+</body>
+</html>
