@@ -1,0 +1,112 @@
+# Publiceert elke map in subdomeinen/ via FTPS naar het gelijknamige subdomein:
+#   subdomeinen/jitse/  →  /jitse.gitaarwinkels.com
+#   subdomeinen/huub/   →  /huub.gitaarwinkels.com
+# Gebruikt dezelfde secrets als de portfolio (FTP_SERVER, FTP_USERNAME, FTP_PASSWORD).
+#
+# Veiligheid:
+#   - Alleen versleuteld (FTPS) en met certificaatcontrole.
+#   - Er wordt nooit iets op de server verwijderd.
+#   - data/ en uploads/ worden nooit geüpload: live inhoud blijft staan.
+#   - Alleen mappen die in deze push veranderd zijn worden geüpload.
+#     Met de hand (Run workflow) kun je één subdomein kiezen, of "alle".
+
+name: Publiceer subdomeinen
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "subdomeinen/**"
+  workflow_dispatch:
+    inputs:
+      subdomein:
+        description: "Welk subdomein (mapnaam in subdomeinen/), of 'alle'"
+        required: true
+        default: "alle"
+
+concurrency:
+  group: publiceer-subdomeinen
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publiceer:
+    runs-on: ubuntu-latest
+    environment: productie
+    timeout-minutes: 15
+    steps:
+      - name: Code ophalen
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Bepalen wat er geüpload moet worden
+        id: welke
+        env:
+          INVOER: ${{ github.event.inputs.subdomein }}
+          VOOR: ${{ github.event.before }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            if [ "$INVOER" = "alle" ]; then
+              lijst=$(find subdomeinen -mindepth 1 -maxdepth 1 -type d -printf '%f\n')
+            else
+              lijst="$INVOER"
+            fi
+          elif [ -z "$VOOR" ] || [ "$VOOR" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$VOOR" 2>/dev/null; then
+            lijst=$(find subdomeinen -mindepth 1 -maxdepth 1 -type d -printf '%f\n')
+          else
+            lijst=$(git diff --name-only "$VOOR" "$GITHUB_SHA" -- subdomeinen/ | cut -d/ -f2 | sort -u)
+          fi
+          goed=""
+          for n in $lijst; do
+            if ! echo "$n" | grep -Eq '^[a-z0-9-]+$'; then echo "::error::Ongeldige mapnaam: $n"; exit 1; fi
+            [ -d "subdomeinen/$n" ] && goed="$goed $n"
+          done
+          echo "Te publiceren:$goed"
+          echo "lijst=$goed" >> "$GITHUB_OUTPUT"
+
+      - name: Gegevens controleren
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          missing=""
+          [ -n "$FTP_SERVER" ] || missing="$missing FTP_SERVER"
+          [ -n "$FTP_USERNAME" ] || missing="$missing FTP_USERNAME"
+          [ -n "$FTP_PASSWORD" ] || missing="$missing FTP_PASSWORD"
+          if [ -n "$missing" ]; then
+            echo "::error::Deze secrets ontbreken:$missing"
+            exit 1
+          fi
+
+      - name: lftp installeren
+        if: steps.welke.outputs.lijst != ''
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Uploaden via FTPS
+        if: steps.welke.outputs.lijst != ''
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          LIJST: ${{ steps.welke.outputs.lijst }}
+        run: |
+          for n in $LIJST; do
+            echo "== $n → /$n.gitaarwinkels.com"
+            lftp <<EOF
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ssl:verify-certificate true
+          set ftp:passive-mode true
+          set net:timeout 30
+          set net:max-retries 3
+          set net:reconnect-interval-base 5
+          open --env-password -u "$FTP_USERNAME" "$FTP_SERVER"
+          mirror --reverse --verbose --no-perms --parallel=3 --exclude-glob .git* --exclude-glob .DS_Store --exclude ^data/ --exclude ^uploads/ "subdomeinen/$n/" "/$n.gitaarwinkels.com"
+          bye
+          EOF
+            echo "Gepubliceerd op https://$n.gitaarwinkels.com/"
+          done
