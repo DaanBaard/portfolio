@@ -63,6 +63,15 @@ Bij de eerste keer laden na de update zet de site items die nog naar de oude adr
 één keer om naar de interne adressen hierboven. Andere items blijven zoals ze zijn. Wil je een tool ergens anders
 laten zien, gebruik dan in het beheer als link bijvoorbeeld `tools/teamschat/`.
 
+## Statusoverzicht
+
+Op `/status/` zie je per site (portfolio, whjdsv, Huub, Jitse) of hij online is, welke versie erop staat en wanneer hij
+voor het laatst is bijgewerkt. De pagina ververst zichzelf elke minuut; met *Nu controleren* kan het meteen.
+- De versie komt uit `versie.json` op elke site. Staat er op GitHub al een nieuwere, dan zie je dat de publicatie nog loopt of misging.
+- De datum is die van de laatste wijziging op GitHub (elke wijziging op main wordt automatisch gepubliceerd).
+- De uitkomsten worden kort bewaard in `data/status-cache.json` (sites eens per minuut, GitHub eens per 10 minuten).
+- De pagina staat niet in zoekmachines en er staat geen link naar op de site. Wil je hem in je portfolio, voeg dan een item met link `status/` toe.
+
 ## Wachtwoord kwijt
 
 Zet via FTP een leeg bestand `RESET-WACHTWOORD.txt` in de map `data/` en open `/beheer/`.
