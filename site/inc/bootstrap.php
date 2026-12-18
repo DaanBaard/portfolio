@@ -6,7 +6,7 @@
  */
 declare(strict_types=1);
 
-const APP_VERSION = 'portfoliov06';
+const APP_VERSION = 'portfoliov07';
 define('APP_ROOT', dirname(__DIR__));
 define('DATA_DIR', APP_ROOT . '/data');
 define('UPLOAD_DIR', APP_ROOT . '/uploads');
@@ -135,6 +135,25 @@ SQL);
         }
         $pdo->exec("INSERT OR REPLACE INTO settings(key, value) VALUES('migration_tools', '1')");
     }
+
+    // portfoliov07: Learning Agility Scan als item onder Onderwijs (één keer; daarna beheer je het zelf).
+    $done = $pdo->query("SELECT value FROM settings WHERE key = 'migration_learning_agility'")->fetchColumn();
+    if ($done === false && $hasSections) {
+        $sid = $pdo->query("SELECT id FROM sections WHERE slug = 'onderwijs'")->fetchColumn();
+        if ($sid !== false) {
+            $st = $pdo->prepare('SELECT COUNT(*) FROM items WHERE url = ?');
+            $st->execute([LEARNING_AGILITY_ITEM[2]]);
+            if (!(int) $st->fetchColumn()) {
+                $st = $pdo->prepare('SELECT COALESCE(MAX(sort), 0) + 10 FROM items WHERE section_id = ?');
+                $st->execute([(int) $sid]);
+                $sort = (int) $st->fetchColumn();
+                [$t, $d, $u, $tag, $meta] = LEARNING_AGILITY_ITEM;
+                $pdo->prepare('INSERT INTO items(section_id, title, description, url, tag, meta, sort) VALUES(?,?,?,?,?,?,?)')
+                    ->execute([(int) $sid, $t, $d, $u, $tag, $meta, $sort]);
+            }
+        }
+        $pdo->exec("INSERT OR REPLACE INTO settings(key, value) VALUES('migration_learning_agility', '1')");
+    }
 }
 
 /** Oude externe adressen van de tools → het pad op deze site, of null als het geen tool-adres is. */
@@ -152,6 +171,8 @@ const TOOL_URL_MAP = [
     'onderwijs.whjdsv.nl/uploads/positief-persona-formulier.html' => 'tools/positief-persona/',
 ];
 
+const LEARNING_AGILITY_ITEM = ['Learning Agility Scan', 'Interactieve scan leerverandervermogen: 25 stellingen, met direct je score op Mental, People, Change en Results agility.', 'tools/learning-agility/', 'Materiaal', ''];
+
 const BLOG_INTRO = 'Artikelen over onderwijs, bouwen en wat er verder in me opkomt.';
 
 function seed(PDO $pdo): void
@@ -168,6 +189,7 @@ function seed(PDO $pdo): void
         'show_admin_link'  => '1',
         'migration_blog'   => '1',
         'migration_tools'  => '1',
+        'migration_learning_agility' => '1',
         'admin_hash'       => '',
         // Eenmalige code om het beheerwachtwoord in te stellen. Staat ook in data/INSTALLATIECODE.txt
         // (alleen via FTP of het hostingpaneel te lezen), zodat niemand anders je beheer kan claimen.
@@ -207,6 +229,7 @@ function seed(PDO $pdo): void
         ]],
         ['onderwijs', 'Onderwijs', 'Een overzicht van de lessen, workshops en materialen die ik verzorg.', '', '', 'blokken', 0, [
             ['Positief Persona Pedagogiek', 'Interactief formulier waarmee leerlingen hun positieve persona invullen en het resultaat als pdf naar hun docent mailen.', 'tools/positief-persona/', 'Materiaal', ''],
+            LEARNING_AGILITY_ITEM,
         ]],
         ['overig', 'Overig', 'Tools die ik zelf nodig had.', '', '', 'lijst', 0, [
             ['Loof Notes', 'Eigen notitie-app in Keep-stijl', 'https://notes.gitaarwinkels.com/', '', ''],

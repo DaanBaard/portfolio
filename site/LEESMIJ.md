@@ -1,4 +1,4 @@
-# Portfolio Daan van Veen — portfoliov06
+# Portfolio Daan van Veen — portfoliov07
 
 Portfolio in de stijl van "Zwitsers raster" (versie 12), met een eigen beheeromgeving.
 Geen database-server nodig: alles staat in één SQLite-bestand.
@@ -57,6 +57,11 @@ er wordt niets naar de server gestuurd of opgeslagen.
 - `/tools/positief-persona/`: Positief Persona Pedagogiek. Leerlingen vullen het formulier in en downloaden een pdf
   om naar hun docent te mailen. De pdf wordt gemaakt met jsPDF (MIT-licentie, `assets/vendor/jspdf/`), dat nu op je
   eigen server staat in plaats van bij cdnjs.
+
+- `/tools/learning-agility/`: Learning Agility Scan (scan leerverandervermogen). 25 stellingen; de score per dimensie
+  (Mental, People, Change, Results) wordt direct berekend, vraag 5, 9 en 20 worden omgedraaid. Antwoorden blijven in de
+  browser (localStorage) en de uitslag kan worden afgedrukt of als pdf opgeslagen. Bij de update naar portfoliov07 komt er
+  één keer een item voor onder Onderwijs; daarna beheer je het zelf.
 
 Bij de eerste keer laden na de update zet de site items die nog naar de oude adressen
 (`whjdsv.nl/teamschat/`, `whjdsv.nl/teamslink/` en `onderwijs.whjdsv.nl/uploads/positief-persona-formulier.html`)
