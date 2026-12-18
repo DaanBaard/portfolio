@@ -7,7 +7,7 @@ declare(strict_types=1);
 require __DIR__ . '/bootstrap.php';
 require __DIR__ . '/layout.php';
 
-const TOOLS_ASSET_VERSION = 8;
+const TOOLS_ASSET_VERSION = 9;
 
 /**
  * Kop van een toolpagina: gewone sitekop, kruimelpad terug naar de homepage en een grote titel.

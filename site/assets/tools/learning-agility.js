@@ -46,8 +46,28 @@
     });
   }
 
+  // Teller: één keer per ingevuld formulier (opnieuw na "Opnieuw beginnen" of een nieuw bezoek).
+  var counted = false;
+  var countEl = document.getElementById('laCount');
+  function showCount(n) {
+    if (!countEl || typeof n !== 'number') return;
+    countEl.textContent = (n === 1 ? '1' : n.toLocaleString('nl-NL')) + ' keer ingevuld';
+  }
+  function countOnce() {
+    if (counted || !window.fetch) return;
+    counted = true;
+    fetch(countUrl, { method: 'POST', headers: { 'X-Scan-Teller': '1' }, credentials: 'same-origin' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d) showCount(d.count); })
+      .catch(function () { /* teller is bijzaak */ });
+  }
+  var countUrl = (document.querySelector('script[src*="learning-agility.js"]') || {}).src
+    ? new URL('../../tools/learning-agility/teller.php', document.querySelector('script[src*="learning-agility.js"]').src).href
+    : 'teller.php';
+
   // Bewust niets bewaren: elk bezoek begint met een leeg formulier.
   function clearAll() {
+    counted = false;
     form.reset();
     reflect.forEach(function (t) { t.value = ''; });
     form.querySelectorAll('.is-missing').forEach(function (x) { x.classList.remove('is-missing'); });
@@ -119,6 +139,7 @@
       return;
     }
     render(a);
+    countOnce();
     result.scrollIntoView({ behavior: 'smooth', block: 'start' });
     result.focus({ preventScroll: true });
   });

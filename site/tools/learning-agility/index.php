@@ -38,6 +38,11 @@ $reflect = [
     'Wat betekenen de uitkomsten voor de wendbaarheid van je leiderschapsrol in de organisatie?',
 ];
 
+function la_count_text(int $n): string
+{
+    return $n === 1 ? '1 keer ingevuld' : number_format($n, 0, ',', '.') . ' keer ingevuld';
+}
+
 tool_start(
     'tools/learning-agility/',
     'Scan leerverandervermogen (Learning Agility Scan)',
@@ -49,6 +54,7 @@ tool_start(
 ?>
   <section class="tool tool-narrow" aria-label="Vragenlijst">
     <form class="tool-form" id="laForm" novalidate autocomplete="off">
+      <p class="la-meta mono-label">Versie <?= e(LA_VERSION) ?> · <span id="laCount" data-count="<?= la_count() ?>"><?= e(la_count_text(la_count())) ?></span></p>
       <div class="field">
         <label for="laNaam">Naam <span class="field-hint">optioneel, komt op je afdruk</span></label>
         <input type="text" id="laNaam" name="naam" maxlength="80" autocomplete="name">
@@ -77,7 +83,7 @@ tool_start(
         <button type="button" class="btn btn-quiet" id="laReset">Opnieuw beginnen</button>
         <p class="tool-status" id="laStatus" role="status">0 van 25 beantwoord</p>
       </div>
-      <p class="field-note">Er wordt niets verstuurd of opgeslagen: bij elk bezoek begin je met een leeg formulier. Druk de uitslag dus af of sla hem op als pdf voordat je de pagina sluit.</p>
+      <p class="field-note">Je antwoorden worden niet verstuurd of opgeslagen; alleen het aantal keer dat de scan is ingevuld wordt geteld. Bij elk bezoek begin je met een leeg formulier. Druk de uitslag dus af of sla hem op als pdf voordat je de pagina sluit.</p>
     </form>
   </section>
 
@@ -116,7 +122,7 @@ tool_start(
   </section>
 
   <section class="tool-credits">
-    <p class="mono-label">Bron</p>
+    <p class="mono-label">Bron · Learning Agility Scan versie <?= e(LA_VERSION) ?></p>
     <p>Scan leerverandervermogen (Learning Agility Scan), Boom uitgevers. Gebaseerd op Gravett, L. S., &amp; Caldwell, S. A. (2016). <i>Learning agility: The impact on recruitment and retention</i>. Palgrave Macmillan.</p>
   </section>
 <?php tool_end(['assets/tools/learning-agility.js']);

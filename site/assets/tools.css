@@ -160,6 +160,7 @@ a.st-commit { border: 0; text-decoration: underline; text-underline-offset: 2px;
 }
 
 /* Learning Agility Scan */
+.la-meta { margin: 0; color: #444; }
 .la-scale { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 12px 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); font: 400 13px/1.4 var(--mono); }
 .la-scale b { font-weight: 500; color: var(--red-text); }
 .la-item { margin: 0; padding: 18px 0 20px; border: 0; border-bottom: 1px solid var(--ink); min-width: 0; }

@@ -1,4 +1,4 @@
-# Portfolio Daan van Veen — portfoliov08
+# Portfolio Daan van Veen — portfoliov09
 
 Portfolio in de stijl van "Zwitsers raster" (versie 12), met een eigen beheeromgeving.
 Geen database-server nodig: alles staat in één SQLite-bestand.
@@ -60,7 +60,9 @@ er wordt niets naar de server gestuurd of opgeslagen.
 
 - `/tools/learning-agility/`: Learning Agility Scan (scan leerverandervermogen). 25 stellingen; de score per dimensie
   (Mental, People, Change, Results) wordt direct berekend, vraag 5, 9 en 20 worden omgedraaid. Er wordt niets bewaard: elk bezoek
-  begint met een leeg formulier. De uitslag kan worden afgedrukt of als pdf opgeslagen. Bij de update naar portfoliov07 komt er
+  begint met een leeg formulier. De uitslag kan worden afgedrukt of als pdf opgeslagen. De pagina toont de versie van de scan (`LA_VERSION` in `inc/bootstrap.php`, nu 0.2) en
+  hoe vaak de scan volledig is ingevuld. Die teller (`tools/learning-agility/teller.php`) bewaart alleen een getal in de
+  database (instelling `learning_agility_count`), geen antwoorden. Bij de update naar portfoliov07 komt er
   één keer een item voor onder Onderwijs; daarna beheer je het zelf.
 
 Bij de eerste keer laden na de update zet de site items die nog naar de oude adressen

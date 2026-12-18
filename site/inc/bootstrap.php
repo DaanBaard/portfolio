@@ -6,7 +6,7 @@
  */
 declare(strict_types=1);
 
-const APP_VERSION = 'portfoliov08';
+const APP_VERSION = 'portfoliov09';
 define('APP_ROOT', dirname(__DIR__));
 define('DATA_DIR', APP_ROOT . '/data');
 define('UPLOAD_DIR', APP_ROOT . '/uploads');
@@ -172,6 +172,16 @@ const TOOL_URL_MAP = [
 ];
 
 const LEARNING_AGILITY_ITEM = ['Learning Agility Scan', 'Interactieve scan leerverandervermogen: 25 stellingen, met direct je score op Mental, People, Change en Results agility.', 'tools/learning-agility/', 'Materiaal', ''];
+
+/** Learning Agility Scan: versie van de tool en sleutel van de teller in de tabel settings. */
+const LA_VERSION = '0.2';
+const LA_COUNTER_KEY = 'learning_agility_count';
+
+function la_count(): int
+{
+    $v = db()->query("SELECT value FROM settings WHERE key = '" . LA_COUNTER_KEY . "'")->fetchColumn();
+    return $v === false ? 0 : (int) $v;
+}
 
 const BLOG_INTRO = 'Artikelen over onderwijs, bouwen en wat er verder in me opkomt.';
 
