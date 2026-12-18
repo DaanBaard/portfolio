@@ -15,6 +15,9 @@ function page_start(string $title, string $description, string $extraHead = ''):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($title) ?></title>
 <meta name="description" content="<?= e($description) ?>">
+<link rel="icon" href="<?= e($base) ?>favicon.ico" sizes="any">
+<link rel="icon" href="<?= e($base) ?>assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="<?= e($base) ?>apple-touch-icon.png">
 <link rel="preload" href="<?= e($base) ?>assets/fonts/inter-tight-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= e($base) ?>assets/style.css?v=4">
 <link rel="alternate" type="application/rss+xml" title="<?= e(setting('header_name')) ?> — Blog" href="<?= e($base) ?>blog/rss.php">
