@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require __DIR__ . '/inc/bootstrap.php';
+require __DIR__ . '/inc/games.php';
 
 $sections = sections();
 
@@ -26,6 +27,9 @@ site_header($sections);
 <main id="inhoud">
 <?php foreach ($sections as $i => $s):
     $items = items_for((int) $s['id']);
+    if (is_games_section($s)) {
+        $items = games_feed_items() ?? $items;
+    }
     $link = safe_url($s['link_url']);
     $hasMeta = (bool) array_filter($items, fn($it) => trim($it['meta']) !== '');
 ?>

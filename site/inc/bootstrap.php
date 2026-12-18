@@ -6,7 +6,7 @@
  */
 declare(strict_types=1);
 
-const APP_VERSION = 'portfoliov11';
+const APP_VERSION = 'portfoliov12';
 define('APP_ROOT', dirname(__DIR__));
 define('DATA_DIR', APP_ROOT . '/data');
 define('UPLOAD_DIR', APP_ROOT . '/uploads');
