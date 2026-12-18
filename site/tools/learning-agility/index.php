@@ -48,7 +48,7 @@ tool_start(
 );
 ?>
   <section class="tool tool-narrow" aria-label="Vragenlijst">
-    <form class="tool-form" id="laForm" novalidate>
+    <form class="tool-form" id="laForm" novalidate autocomplete="off">
       <div class="field">
         <label for="laNaam">Naam <span class="field-hint">optioneel, komt op je afdruk</span></label>
         <input type="text" id="laNaam" name="naam" maxlength="80" autocomplete="name">
@@ -77,7 +77,7 @@ tool_start(
         <button type="button" class="btn btn-quiet" id="laReset">Opnieuw beginnen</button>
         <p class="tool-status" id="laStatus" role="status">0 van 25 beantwoord</p>
       </div>
-      <p class="field-note">Je antwoorden blijven in je eigen browser: er wordt niets verstuurd of op de server opgeslagen.</p>
+      <p class="field-note">Er wordt niets verstuurd of opgeslagen: bij elk bezoek begin je met een leeg formulier. Druk de uitslag dus af of sla hem op als pdf voordat je de pagina sluit.</p>
     </form>
   </section>
 

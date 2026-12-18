@@ -46,24 +46,13 @@
     });
   }
 
-  function save() {
-    try {
-      localStorage.setItem(STORE, JSON.stringify({
-        a: answers(), naam: naam.value, r: reflect.map(function (t) { return t.value; })
-      }));
-    } catch (e) { /* privémodus: niet erg */ }
-  }
-  function load() {
-    try {
-      var d = JSON.parse(localStorage.getItem(STORE) || 'null');
-      if (!d) return;
-      Object.keys(d.a || {}).forEach(function (q) {
-        var el = form.querySelector('input[name="q' + q + '"][value="' + d.a[q] + '"]');
-        if (el) el.checked = true;
-      });
-      naam.value = d.naam || '';
-      (d.r || []).forEach(function (v, i) { if (reflect[i]) reflect[i].value = v; });
-    } catch (e) { /* negeren */ }
+  // Bewust niets bewaren: elk bezoek begint met een leeg formulier.
+  function clearAll() {
+    form.reset();
+    reflect.forEach(function (t) { t.value = ''; });
+    form.querySelectorAll('.is-missing').forEach(function (x) { x.classList.remove('is-missing'); });
+    result.hidden = true;
+    updateStatus();
   }
 
   function updateStatus() {
@@ -111,9 +100,8 @@
     result.hidden = false;
   }
 
-  form.addEventListener('change', function () { updateStatus(); save(); });
-  naam.addEventListener('input', function () { save(); if (!result.hidden) render(answers()); });
-  reflect.forEach(function (t) { t.addEventListener('input', save); });
+  form.addEventListener('change', updateStatus);
+  naam.addEventListener('input', function () { if (!result.hidden) render(answers()); });
 
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
@@ -137,12 +125,7 @@
 
   document.getElementById('laReset').addEventListener('click', function () {
     if (!window.confirm('Alle antwoorden wissen?')) return;
-    form.reset();
-    reflect.forEach(function (t) { t.value = ''; });
-    try { localStorage.removeItem(STORE); } catch (e) { /* negeren */ }
-    form.querySelectorAll('.is-missing').forEach(function (x) { x.classList.remove('is-missing'); });
-    result.hidden = true;
-    updateStatus();
+    clearAll();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
@@ -160,7 +143,8 @@
     } else { msg.textContent = text; }
   });
 
-  load();
-  updateStatus();
-  if (count(answers()) === TOTAL) render(answers());
+  // Ook na terugknop of herladen (browsers vullen formulieren soms zelf terug).
+  window.addEventListener('pageshow', clearAll);
+  try { localStorage.removeItem(STORE); } catch (e) { /* oude opgeslagen antwoorden opruimen */ }
+  clearAll();
 })();
