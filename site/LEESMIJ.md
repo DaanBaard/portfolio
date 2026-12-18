@@ -1,4 +1,4 @@
-# Portfolio Daan van Veen — portfoliov09
+# Portfolio Daan van Veen — portfoliov10
 
 Portfolio in de stijl van "Zwitsers raster" (versie 12), met een eigen beheeromgeving.
 Geen database-server nodig: alles staat in één SQLite-bestand.

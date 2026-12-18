@@ -66,7 +66,7 @@ tool_start(
 
       <?php foreach ($items as [$n, $text, $rev]): ?>
       <fieldset class="la-item" data-q="<?= $n ?>">
-        <legend><span class="la-nr mono-label"><?= sprintf('%02d', $n) ?></span> <?= e($text) ?></legend>
+        <legend><span class="la-nr mono-label"><?= sprintf('%02d', $n) ?></span> <?= e($text) ?><?php if ($rev): ?> <span class="la-rev">(Reverse)</span><?php endif; ?></legend>
         <div class="la-options">
           <?php foreach ($scale as $v => $label): ?>
           <label class="la-opt">

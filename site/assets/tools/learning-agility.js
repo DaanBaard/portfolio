@@ -113,7 +113,7 @@
       card.appendChild(bar);
       card.appendChild(el('p', 'la-level mono-label', r.level.label + ' leerverandervermogen'));
       card.appendChild(el('p', 'la-dim-text', r.dim.text));
-      card.appendChild(el('p', 'field-note', 'Vragen ' + r.dim.qs.map(function (q) { return REVERSE[q] ? q + ' (omgekeerd)' : q; }).join(', ')));
+      card.appendChild(el('p', 'field-note', 'Vragen ' + r.dim.qs.map(function (q) { return REVERSE[q] ? q + ' (Reverse)' : q; }).join(', ')));
       dimsBox.appendChild(card);
     });
     document.getElementById('laWho').textContent = naam.value.trim() ? ' — ' + naam.value.trim() : '';
