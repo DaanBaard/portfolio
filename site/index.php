@@ -14,7 +14,20 @@ if ($heroDot) {
 $heroLines = array_map('e', preg_split('/\R/', $heroRaw) ?: []);
 
 require __DIR__ . '/inc/layout.php';
-page_start(setting('site_title'), setting('meta_description'));
+$person = person_ld();
+$seo = seo_head([
+    'url' => site_url(),
+    'title' => setting('site_title'),
+    'description' => setting('meta_description'),
+    'jsonld' => [
+        ['@type' => 'WebSite', '@id' => site_url('#site'), 'url' => site_url(), 'name' => setting('site_title'),
+         'inLanguage' => 'nl-NL', 'publisher' => ['@id' => $person['@id']]],
+        ['@type' => 'ProfilePage', '@id' => site_url(), 'url' => site_url(), 'name' => setting('site_title'),
+         'description' => setting('meta_description'), 'inLanguage' => 'nl-NL',
+         'isPartOf' => ['@id' => site_url('#site')], 'mainEntity' => $person],
+    ],
+]);
+page_start(setting('site_title'), setting('meta_description'), $seo);
 site_header($sections);
 ?>
 
@@ -57,7 +70,7 @@ site_header($sections);
     <div class="tiles">
       <?php foreach ($items as $it): $url = safe_url($it['url']); $tag = $url !== '' ? 'a' : 'div'; ?>
         <<?= $tag ?> class="tile"<?= $url !== '' ? ' href="' . e($url) . '"' : '' ?>>
-          <?php if ($it['image'] !== ''): ?><img src="uploads/<?= e($it['image']) ?>" alt="" loading="lazy"><?php endif; ?>
+          <?php if ($it['image'] !== ''): ?><img src="uploads/<?= e($it['image']) ?>" alt="" loading="lazy" decoding="async"><?php endif; ?>
           <?php if ($it['tag'] !== '' || $url !== ''): ?>
             <span class="mono-label"><?= e($it['tag'] !== '' ? $it['tag'] : url_host($url)) ?><?= is_external($url) ? ' ↗' : '' ?></span>
           <?php endif; ?>
@@ -72,7 +85,7 @@ site_header($sections);
     <ul class="blocks">
       <?php foreach ($items as $it): $url = safe_url($it['url']); ?>
         <li>
-          <?php if ($it['image'] !== ''): ?><img src="uploads/<?= e($it['image']) ?>" alt="" loading="lazy"><?php endif; ?>
+          <?php if ($it['image'] !== ''): ?><img src="uploads/<?= e($it['image']) ?>" alt="" loading="lazy" decoding="async"><?php endif; ?>
           <?php if ($it['tag'] !== ''): ?><span class="mono-label is-red"><?= e(mb_strtoupper($it['tag'])) ?></span><?php endif; ?>
           <?php if ($url !== ''): ?>
             <a class="block-title" href="<?= e($url) ?>"><?= e($it['title']) ?><?= is_external($url) ? ' ↗' : '' ?></a>

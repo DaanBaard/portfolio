@@ -15,6 +15,7 @@ function page_start(string $title, string $description, string $extraHead = ''):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($title) ?></title>
 <meta name="description" content="<?= e($description) ?>">
+<meta name="theme-color" content="#f1f0ec">
 <link rel="icon" href="<?= e($base) ?>favicon.ico" sizes="any">
 <link rel="icon" href="<?= e($base) ?>assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="<?= e($base) ?>apple-touch-icon.png">
@@ -27,6 +28,88 @@ function page_start(string $title, string $description, string $extraHead = ''):
 <a class="skip" href="#inhoud">Naar de inhoud</a>
 <div class="page">
 <?php
+}
+
+/**
+ * SEO-kop voor een publieke pagina: canonical, Open Graph, Twitter-kaart en structured data (JSON-LD).
+ * Opties: url (absoluut), title, description, type (website|article), image (absoluut),
+ * published / modified (datum uit de database), jsonld (lijst met schema.org-objecten).
+ */
+function seo_head(array $o): string
+{
+    $url = (string) ($o['url'] ?? site_url());
+    $image = (string) ($o['image'] ?? '') ?: site_url('assets/og-image.png');
+    $tags = [
+        '<link rel="canonical" href="' . e($url) . '">',
+        '<meta property="og:site_name" content="' . e(setting('header_name')) . '">',
+        '<meta property="og:locale" content="nl_NL">',
+        '<meta property="og:type" content="' . e((string) ($o['type'] ?? 'website')) . '">',
+        '<meta property="og:url" content="' . e($url) . '">',
+        '<meta property="og:title" content="' . e((string) ($o['title'] ?? '')) . '">',
+        '<meta property="og:description" content="' . e((string) ($o['description'] ?? '')) . '">',
+        '<meta property="og:image" content="' . e($image) . '">',
+    ];
+    if (empty($o['image'])) {
+        // Standaard deelafbeelding: vaste maat, zodat sociale media hem meteen goed tonen.
+        $tags[] = '<meta property="og:image:width" content="1200">';
+        $tags[] = '<meta property="og:image:height" content="630">';
+        $tags[] = '<meta property="og:image:alt" content="' . e(setting('header_name')) . ' — Portfolio">';
+    }
+    if (!empty($o['published'])) {
+        $tags[] = '<meta property="article:published_time" content="' . e(iso_date((string) $o['published'])) . '">';
+    }
+    if (!empty($o['modified'])) {
+        $tags[] = '<meta property="article:modified_time" content="' . e(iso_date((string) $o['modified'])) . '">';
+    }
+    $tags[] = '<meta name="twitter:card" content="summary_large_image">';
+    foreach ($o['jsonld'] ?? [] as $data) {
+        $tags[] = json_ld($data);
+    }
+    return implode("\n", $tags);
+}
+
+/** Schema.org-object als <script type="application/ld+json">; JSON_HEX_TAG voorkomt dat tekst het script afsluit. */
+function json_ld(array $data): string
+{
+    $data = ['@context' => 'https://schema.org'] + $data;
+    $json = json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP);
+    return '<script type="application/ld+json">' . $json . '</script>';
+}
+
+/** Datum uit de database (Nederlandse tijd) als ISO 8601 met tijdzone. */
+function iso_date(string $datetime): string
+{
+    return date('c', strtotime($datetime) ?: time());
+}
+
+/** Kruimelpad als schema.org BreadcrumbList. @param array<array{0:string,1:string}> $trail [naam, absolute url] */
+function breadcrumb_ld(array $trail): array
+{
+    $items = [];
+    foreach (array_values($trail) as $i => [$name, $url]) {
+        $items[] = ['@type' => 'ListItem', 'position' => $i + 1, 'name' => $name, 'item' => $url];
+    }
+    return ['@type' => 'BreadcrumbList', 'itemListElement' => $items];
+}
+
+/** De eigenaar van de site als schema.org Person, met de links uit de voet als sameAs. */
+function person_ld(): array
+{
+    $sameAs = array_values(array_filter(array_map(
+        fn($l) => safe_url($l['url']),
+        parse_links(setting('footer_links'))
+    ), fn($u) => str_starts_with($u, 'http')));
+    $person = [
+        '@type' => 'Person',
+        '@id' => site_url('#persoon'),
+        'name' => setting('header_name'),
+        'url' => site_url(),
+        'description' => setting('hero_text'),
+    ];
+    if ($sameAs) {
+        $person['sameAs'] = $sameAs;
+    }
+    return $person;
 }
 
 /** @param bool $onHome true = ankerlinks binnen de homepage, false = links terug naar de homepage */

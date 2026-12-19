@@ -19,9 +19,28 @@ function tool_start(string $path, string $pageTitle, string $description, string
     header("Content-Security-Policy: default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; base-uri 'none'");
 
     $base = site_path();
-    page_start($pageTitle . ' — ' . setting('header_name'), $description,
+    $url = site_url($path);
+    $fullTitle = $pageTitle . ' — ' . setting('header_name');
+    $jsonld = [];
+    if (str_starts_with($path, 'tools/')) {
+        // Gratis webapp die in de browser draait; zo herkennen zoekmachines de tool als toepassing.
+        $jsonld[] = [
+            '@type' => 'WebApplication',
+            'name' => $pageTitle,
+            'description' => $description,
+            'url' => $url,
+            'inLanguage' => 'nl-NL',
+            'applicationCategory' => $backSlug === 'onderwijs' ? 'EducationalApplication' : 'BusinessApplication',
+            'operatingSystem' => 'Alle (werkt in de browser)',
+            'isAccessibleForFree' => true,
+            'offers' => ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'EUR'],
+            'author' => ['@type' => 'Person', 'name' => setting('header_name'), 'url' => site_url()],
+        ];
+        $jsonld[] = breadcrumb_ld([[setting('header_name'), site_url()], [$pageTitle, $url]]);
+    }
+    page_start($fullTitle, $description,
         '<link rel="stylesheet" href="' . e($base) . 'assets/tools.css?v=' . TOOLS_ASSET_VERSION . '">'
-        . "\n" . '<link rel="canonical" href="' . e(site_url($path)) . '">');
+        . "\n" . seo_head(['url' => $url, 'title' => $fullTitle, 'description' => $description, 'jsonld' => $jsonld]));
     site_header(sections(), false);
 
     $dot = str_ends_with($title, '.');

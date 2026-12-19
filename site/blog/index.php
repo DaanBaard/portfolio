@@ -32,11 +32,39 @@ if ($slug !== '') {
 
     $excerpt = $post['excerpt'] !== '' ? $post['excerpt'] : make_excerpt($post['body']);
     $coverUrl = $post['cover'] !== '' ? site_url('uploads/' . $post['cover']) : '';
-    $head = '<link rel="canonical" href="' . e(site_url('blog/' . rawurlencode($post['slug']))) . '">'
-        . "\n" . '<meta property="og:type" content="article">'
-        . "\n" . '<meta property="og:title" content="' . e($post['title']) . '">'
-        . "\n" . '<meta property="og:description" content="' . e($excerpt) . '">'
-        . ($coverUrl ? "\n" . '<meta property="og:image" content="' . e($coverUrl) . '">' : '');
+    $postUrl = site_url('blog/' . rawurlencode($post['slug']));
+    $modified = max($post['published_at'], $post['updated_at']);
+    $posting = [
+        '@type' => 'BlogPosting',
+        'headline' => mb_substr($post['title'], 0, 110),
+        'description' => $excerpt,
+        'url' => $postUrl,
+        'mainEntityOfPage' => $postUrl,
+        'datePublished' => iso_date($post['published_at']),
+        'dateModified' => iso_date($modified),
+        'inLanguage' => 'nl-NL',
+        'wordCount' => count(preg_split('/\s+/u', plain_text($post['body']), -1, PREG_SPLIT_NO_EMPTY) ?: []),
+        'author' => ['@type' => 'Person', 'name' => setting('header_name'), 'url' => site_url()],
+        'publisher' => ['@type' => 'Person', 'name' => setting('header_name'), 'url' => site_url()],
+        'isPartOf' => ['@type' => 'Blog', 'name' => $blogTitle, 'url' => site_url('blog/')],
+    ];
+    if ($coverUrl) {
+        $posting['image'] = $coverUrl;
+    }
+    $head = seo_head([
+        'url' => $postUrl,
+        'title' => $post['title'],
+        'description' => $excerpt,
+        'type' => 'article',
+        'image' => $coverUrl,
+        'published' => $post['published_at'],
+        'modified' => $modified,
+        'jsonld' => [$posting, breadcrumb_ld([
+            [setting('header_name'), site_url()],
+            [$blogTitle, site_url('blog/')],
+            [$post['title'], $postUrl],
+        ])],
+    ]);
 
     // Vorige en volgende artikel
     $all = published_posts();
@@ -55,7 +83,7 @@ if ($slug !== '') {
           <?php if ($post['excerpt'] !== ''): ?><p class="article-lead"><?= e($post['excerpt']) ?></p><?php endif; ?>
         </header>
         <?php if ($post['cover'] !== ''): ?>
-          <figure class="article-cover"><img src="<?= e(site_path() . 'uploads/' . $post['cover']) ?>" alt=""></figure>
+          <figure class="article-cover"><img src="<?= e(site_path() . 'uploads/' . $post['cover']) ?>" alt="" fetchpriority="high"></figure>
         <?php endif; ?>
         <div class="prose">
           <?= render_body($post['body']) /* is bij het opslaan door clean_html() gegaan */ ?>
@@ -74,8 +102,27 @@ if ($slug !== '') {
 
 /* ------------------------------------------------------------ overzicht */
 $posts = published_posts();
-page_start($blogTitle . ' — ' . setting('header_name'), $blogSection['intro'] ?? 'Artikelen van ' . setting('header_name'),
-    '<link rel="canonical" href="' . e(site_url('blog/')) . '">');
+$blogDescription = ($blogSection['intro'] ?? '') !== '' ? $blogSection['intro'] : 'Artikelen van ' . setting('header_name');
+$blogLd = [
+    '@type' => 'Blog',
+    'name' => $blogTitle . ' — ' . setting('header_name'),
+    'description' => $blogDescription,
+    'url' => site_url('blog/'),
+    'inLanguage' => 'nl-NL',
+    'author' => ['@type' => 'Person', 'name' => setting('header_name'), 'url' => site_url()],
+    'blogPost' => array_map(fn($p) => [
+        '@type' => 'BlogPosting',
+        'headline' => mb_substr($p['title'], 0, 110),
+        'url' => site_url('blog/' . rawurlencode($p['slug'])),
+        'datePublished' => iso_date($p['published_at']),
+    ], $posts),
+];
+page_start($blogTitle . ' — ' . setting('header_name'), $blogDescription, seo_head([
+    'url' => site_url('blog/'),
+    'title' => $blogTitle . ' — ' . setting('header_name'),
+    'description' => $blogDescription,
+    'jsonld' => [$blogLd, breadcrumb_ld([[setting('header_name'), site_url()], [$blogTitle, site_url('blog/')]])],
+]));
 site_header($sections, false); ?>
 <main id="inhoud">
   <section class="blog-head">

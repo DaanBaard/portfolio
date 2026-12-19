@@ -1,4 +1,4 @@
-# Portfolio Daan van Veen — portfoliov10
+# Portfolio Daan van Veen — portfoliov13
 
 Portfolio in de stijl van "Zwitsers raster" (versie 12), met een eigen beheeromgeving.
 Geen database-server nodig: alles staat in één SQLite-bestand.
@@ -78,6 +78,17 @@ voor het laatst is bijgewerkt. De pagina ververst zichzelf elke minuut; met *Nu 
 - De datum is die van de laatste wijziging op GitHub (elke wijziging op main wordt automatisch gepubliceerd).
 - De uitkomsten worden kort bewaard in `data/status-cache.json` (sites eens per minuut, GitHub eens per 10 minuten).
 - De pagina staat niet in zoekmachines en er staat geen link naar op de site. Wil je hem in je portfolio, voeg dan een item met link `status/` toe.
+
+## Vindbaarheid (SEO)
+
+- `/robots.txt` en `/sitemap.xml` worden automatisch gemaakt (`robots.php`, `sitemap.php`). In de sitemap staan de homepage,
+  het blogoverzicht, alle gepubliceerde artikelen en de tools onder `/tools/`. Nieuwe artikelen komen er vanzelf in.
+- Elke pagina heeft een canonical-adres, Open Graph-tags (mooie voorvertoning bij delen op LinkedIn, WhatsApp enz.) en
+  structured data (JSON-LD): Person en WebSite op de homepage, BlogPosting bij artikelen, WebApplication bij de tools.
+- Deelafbeelding: `assets/og-image.png` (1200×630). Een artikel met een omslagfoto gebruikt die foto.
+- De titel en beschrijving van de homepage stel je in via Beheer → Teksten. De beschrijving van een artikel is de samenvatting;
+  laat je die leeg, dan worden de eerste zinnen gebruikt. Houd een samenvatting rond de 150 tekens.
+- Meld de site één keer aan bij Google Search Console en geef daar `https://daan.gitaarwinkels.com/sitemap.xml` op.
 
 ## Wachtwoord kwijt
 
