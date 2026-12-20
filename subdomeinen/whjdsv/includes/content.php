@@ -31,7 +31,7 @@ function new_id(): string
 
 function default_content(): array
 {
-    $old = 'https://whjdsv.nl/wp-content/uploads/';
+    $old = 'assets/oud/';
     $shop = 'https://whjdsv.myspreadshop.nl/';
     return [
         'site' => [
@@ -71,7 +71,7 @@ function default_content(): array
             ['id' => new_id(), 'img' => $old . '2026/01/instafeedbs.avif', 'alt' => 'Een shirt met de tekst: "Dat staat op Brightspace"', 'title' => 'Dat staat op brightspace', 'subtitle' => 'Wat moeten we lezen?', 'colors' => 'Verkrijgbaar in verschillende kleuren', 'rating' => 4, 'link' => 'https://whjdsv.myspreadshop.nl/waar+staat+dat-A67e31fba68a0d10bb7bf8893', 'visible' => true],
             ['id' => new_id(), 'img' => $old . '2026/01/krijgenwedepowerpoint.avif', 'alt' => 'Krijgen we de powerpoint?', 'title' => 'Krijgen we de powerpoint?', 'subtitle' => 'Moet ik aantekeningen maken?', 'colors' => 'Verkrijgbaar in verschillende kleuren', 'rating' => 4, 'link' => 'https://whjdsv.myspreadshop.nl/krijgen+we+ze-A67f416197abc094b347eb788', 'visible' => true],
             ['id' => new_id(), 'img' => $old . '2026/01/instafeed-12.avif', 'alt' => 'Heeft u de cijfers al?', 'title' => 'Heeft u de cijfers al?', 'subtitle' => 'Het is al 2 dagen geleden!', 'colors' => 'Verkrijgbaar in verschillende kleuren', 'rating' => 4, 'link' => 'https://whjdsv.myspreadshop.nl/heeft+u+de+cijfers+al-A67e46449da82f57f9c807ccd', 'visible' => true],
-            ['id' => new_id(), 'img' => $old . '2026/01/instafeed-10b.avif', 'alt' => 'Een rompertje voor een baby met de tekst: "Juf?"', 'title' => 'Het stond niet in Magister!', 'subtitle' => 'Ja, dan weet ik dat toch niet', 'colors' => 'Verkrijgbaar in verschillende kleuren', 'rating' => 4, 'link' => 'https://whjdsv.myspreadshop.nl/het+stond+niet+in+magister-A67e46449da82f57f9c807cc3', 'visible' => true],
+            ['id' => new_id(), 'img' => $old . '2026/01/instafeed-7.avif', 'alt' => 'Een geel shirt met de tekst: "Het stond niet in Magister!"', 'title' => 'Het stond niet in Magister!', 'subtitle' => 'Ja, dan weet ik dat toch niet', 'colors' => 'Verkrijgbaar in verschillende kleuren', 'rating' => 4, 'link' => 'https://whjdsv.myspreadshop.nl/het+stond+niet+in+magister-A67e46449da82f57f9c807cc3', 'visible' => true],
         ],
         'about' => [
             'label' => 'Over',
@@ -135,6 +135,7 @@ function clean_value(string $type, $v)
             $v = trim((string)$v);
             if ($v === '') return '';
             if (preg_match('~^' . preg_quote(UPLOADS_URL, '~') . '/[A-Za-z0-9._-]+$~', $v)) return $v;
+            if (preg_match('~^assets/oud/[0-9]{4}/[0-9]{2}/[A-Za-z0-9._-]+$~', $v)) return $v;
             if (preg_match('~^https?://~i', $v)) return mb_substr($v, 0, 1000);
             return '';
         case 'token':
@@ -223,6 +224,7 @@ function load_content(): array
     }
     $c = sanitize_content($data);
     $changed = fix_shop_links($c);
+    $changed = fix_old_images($c) || $changed;
     // De oude omschrijving van WordPress was te kort voor Google: eenmalig vervangen.
     if ($c['site']['description'] === 'Waar heb je dat shirt vandaan? Hier dus!') {
         $c['site']['description'] = DEFAULT_DESCRIPTION;
@@ -230,6 +232,40 @@ function load_content(): array
     }
     if ($changed) save_content($c);
     return $c;
+}
+
+/**
+ * De foto's van de oude WordPress-site staan nu in assets/oud/ (zelfde mappen als
+ * wp-content/uploads). Verwijzingen naar whjdsv.nl worden eenmalig omgezet, omdat
+ * de hosting bezoekers van whjdsv.nl eerst een controlescherm toont.
+ */
+function fix_old_images(array &$c): bool
+{
+    $changed = false;
+    $fix = function (string $img) use (&$changed): string {
+        if (preg_match('~^https?://(www\.)?whjdsv\.nl/wp-content/uploads/([0-9]{4}/[0-9]{2}/[A-Za-z0-9._-]+)$~i', $img, $m)
+            && is_file(__DIR__ . '/../assets/oud/' . $m[2])) {
+            $changed = true;
+            return 'assets/oud/' . $m[2];
+        }
+        return $img;
+    };
+    foreach ($c['slides'] as &$x) $x['img'] = $fix($x['img']);
+    unset($x);
+    foreach ($c['shirts'] as &$x) {
+        $x['img'] = $fix($x['img']);
+        // Het Magister-shirt toonde op de oude site het Juf?-rompertje
+        if (stripos($x['title'], 'magister') !== false && $x['img'] === 'assets/oud/2026/01/instafeed-10b.avif') {
+            $x['img'] = 'assets/oud/2026/01/instafeed-7.avif';
+            $x['alt'] = 'Een geel shirt met de tekst: "Het stond niet in Magister!"';
+            $changed = true;
+        }
+    }
+    unset($x);
+    foreach ($c['about']['images'] as &$x) $x['img'] = $fix($x['img']);
+    unset($x);
+    $c['site']['share_image'] = $fix($c['site']['share_image']);
+    return $changed;
 }
 
 /**

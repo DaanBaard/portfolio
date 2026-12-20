@@ -1,3 +1,10 @@
+v05 (20-12-2026)
+- De foto's van de oude WordPress-site staan nu op de site zelf (assets/oud/).
+  Ze laadden niet voor iedereen, omdat de hosting bezoekers van whjdsv.nl eerst
+  een controlescherm toont. Bestaande verwijzingen worden automatisch omgezet.
+- "Het stond niet in Magister!" toont nu de foto van dat shirt in plaats van
+  het Juf?-rompertje.
+
 v04 (20-12-2026)
 - Beter vindbaar in Google: duidelijkere titel en omschrijving, canonical-adres,
   robots.txt, sitemap.xml (met de foto's), structured data (organisatie,
