@@ -85,3 +85,5 @@ code{background:#fff;padding:1px 5px;border-radius:4px}
 .intro.ok{color:#1d6b35}
 .intro.err{color:#b00020}
 .login p{margin:0 0 14px}
+.counter{color:#666}
+.counter.warn{color:#b00020}

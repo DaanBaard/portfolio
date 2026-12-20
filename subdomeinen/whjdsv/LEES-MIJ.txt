@@ -1,4 +1,4 @@
-whjdsv.nl — eenvoudige site met beheer (versie v03)
+whjdsv.nl — eenvoudige site met beheer (versie v04)
 ====================================================
 
 Wat is dit?
@@ -63,8 +63,9 @@ Na 5 foute pogingen wordt inloggen 10 minuten geblokkeerd voor dat IP-adres.
 
 Wat kun je in het beheer aanpassen?
 -----------------------------------
-Algemeen   naam van de site, omschrijving voor Google, de drie teksten in de
-           bovenbalk, link naar de shop, Facebook, Instagram, e-mail, website
+Algemeen   naam van de site, de drie teksten in de bovenbalk, link naar de shop,
+           Facebook, Instagram, e-mail, website; en "Vindbaar in Google": titel,
+           omschrijving, vast adres, deelafbeelding, Search Console-code
 Bovenaan   kop, tekst en knop; de wisselende foto's rechtsboven (toevoegen,
            volgorde, onderschrift, link)
 Shirts     kop en tekst boven de shirts; per shirt foto, titel, ondertitel,
@@ -75,3 +76,13 @@ Back-up    downloaden, terugzetten, foto's van de oude site overnemen
 Wachtwoord wijzigen
 
 Ctrl+S (of Cmd+S) slaat op.
+
+
+Vindbaarheid (Google)
+---------------------
+- robots.txt en sitemap.xml worden automatisch gemaakt (via .htaccess).
+- Meld de site aan bij Google Search Console (search.google.com/search-console):
+  kies "URL-voorvoegsel", vul het adres in, kies "HTML-tag" en plak de code in het
+  beheer (Algemeen → Vindbaar in Google). Dien daarna sitemap.xml in.
+- Komt de site straks op whjdsv.nl te staan? Vul dan bij "Vaste adres van de site"
+  https://whjdsv.nl/ in, zodat Google maar één adres onthoudt.

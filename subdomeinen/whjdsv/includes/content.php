@@ -5,6 +5,8 @@
 require_once __DIR__ . '/../config.php';
 
 const CONTENT_FILE = DATA_DIR . '/content.json';
+const DEFAULT_DESCRIPTION = 'Grappige t-shirts en rompertjes voor docenten en leraren, met uitspraken die iedereen in het onderwijs herkent. Uit liefde voor het onderwijs.';
+const DEFAULT_SEO_SUFFIX = 'Grappige onderwijsshirts voor docenten';
 
 function e($s): string
 {
@@ -34,7 +36,11 @@ function default_content(): array
     return [
         'site' => [
             'title' => 'Waar heb je dat shirt vandaan?',
-            'description' => 'Waar heb je dat shirt vandaan? Hier dus!',
+            'seo_title' => '',
+            'description' => DEFAULT_DESCRIPTION,
+            'canonical' => '',
+            'share_image' => '',
+            'google_verification' => '',
             'tagline1' => 'whjdsv.nl',
             'tagline2' => 'leerklimaat verantwoord',
             'tagline3' => '100% onderwijsproof',
@@ -93,7 +99,8 @@ function default_content(): array
 function schema(): array
 {
     return [
-        'site' => ['title' => 'text', 'description' => 'text', 'tagline1' => 'text', 'tagline2' => 'text', 'tagline3' => 'text',
+        'site' => ['title' => 'text', 'seo_title' => 'text', 'description' => 'text', 'canonical' => 'url', 'share_image' => 'img',
+            'google_verification' => 'token', 'tagline1' => 'text', 'tagline2' => 'text', 'tagline3' => 'text',
             'shop_url' => 'url', 'email' => 'email', 'website' => 'url', 'facebook' => 'url', 'instagram' => 'url'],
         'hero' => ['heading' => 'text', 'text' => 'textarea', 'button_text' => 'text', 'button_link' => 'url'],
         'slides[]' => ['id' => 'id', 'img' => 'img', 'alt' => 'text', 'caption' => 'text', 'link' => 'url'],
@@ -130,6 +137,11 @@ function clean_value(string $type, $v)
             if (preg_match('~^' . preg_quote(UPLOADS_URL, '~') . '/[A-Za-z0-9._-]+$~', $v)) return $v;
             if (preg_match('~^https?://~i', $v)) return mb_substr($v, 0, 1000);
             return '';
+        case 'token':
+            // Google-verificatiecode: plak de code of de hele <meta>-tag
+            $v = (string)$v;
+            if (preg_match('~content=["\']([^"\']+)~', $v, $m)) $v = $m[1];
+            return substr(preg_replace('/[^A-Za-z0-9_-]/', '', $v), 0, 100);
         case 'textarea':
             return mb_substr(str_replace("\r", '', (string)$v), 0, 5000);
         default:
@@ -210,7 +222,13 @@ function load_content(): array
         return default_content();
     }
     $c = sanitize_content($data);
-    if (fix_shop_links($c)) save_content($c);
+    $changed = fix_shop_links($c);
+    // De oude omschrijving van WordPress was te kort voor Google: eenmalig vervangen.
+    if ($c['site']['description'] === 'Waar heb je dat shirt vandaan? Hier dus!') {
+        $c['site']['description'] = DEFAULT_DESCRIPTION;
+        $changed = true;
+    }
+    if ($changed) save_content($c);
     return $c;
 }
 
@@ -249,4 +267,24 @@ function save_content(array $c): bool
     $tmp = CONTENT_FILE . '.' . bin2hex(random_bytes(4)) . '.tmp';
     if (file_put_contents($tmp, $json, LOCK_EX) === false) return false;
     return rename($tmp, CONTENT_FILE);
+}
+
+/** Het adres van de site (canonical), met / aan het eind. */
+function site_url(array $site): string
+{
+    $u = trim($site['canonical'] ?? '');
+    if ($u === '') {
+        $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
+        $host = preg_replace('/[^A-Za-z0-9.:-]/', '', $_SERVER['HTTP_HOST'] ?? 'localhost');
+        $dir = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');
+        $u = ($https ? 'https' : 'http') . '://' . $host . $dir;
+    }
+    return rtrim($u, '/') . '/';
+}
+
+/** Maak van een afbeeldingspad (uploads/..) een volledige URL. */
+function abs_url(string $path, string $base): string
+{
+    if ($path === '' || preg_match('~^https?://~i', $path)) return $path;
+    return $base . ltrim($path, '/');
 }

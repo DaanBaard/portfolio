@@ -1,0 +1,56 @@
+# whjdsv — beveiliging, vindbaarheid en snelheid (Apache)
+
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Altijd via https
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # index.php niet als apart adres laten bestaan (geen dubbele inhoud)
+  RewriteCond %{THE_REQUEST} \s/+index\.php[\s?]
+  RewriteRule ^index\.php$ / [R=301,L]
+
+  # Interne mappen nooit via de browser
+  RewriteRule ^(includes|data)(/|$) - [F,L]
+
+  # Voor zoekmachines: robots.txt en sitemap.xml worden door PHP gemaakt
+  RewriteRule ^robots\.txt$ robots.php [L]
+  RewriteRule ^sitemap\.xml$ sitemap.php [L]
+</IfModule>
+
+# Leesmij, changelog en verborgen bestanden niet openbaar
+<FilesMatch "(^\.|\.(md|txt|log)$)">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^(LICENSE-.*|robots)\.txt$">
+  Require all granted
+</FilesMatch>
+
+# Beheer niet in Google
+<Files "admin.php">
+  <IfModule mod_headers.c>
+    Header set X-Robots-Tag "noindex, nofollow"
+  </IfModule>
+</Files>
+
+# Snelheid: comprimeren en lang cachen van lettertypes, plaatjes, css en js
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml application/xml text/plain
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/avif "access plus 1 month"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+</IfModule>

@@ -63,6 +63,16 @@
 
   function imgSrc(v) { return v || ''; }
 
+  // Tekenteller onder een tekstveld
+  function counted(wrap, max) {
+    var input = wrap.querySelector('textarea,input');
+    var out = h('small', { class: 'counter' });
+    function upd() { var n = input.value.length; out.textContent = n + ' tekens' + (n > max ? ' (te lang, Google kort hem af)' : n < 70 ? ' (wat kort)' : ''); out.className = 'counter' + (n > max ? ' warn' : ''); }
+    input.addEventListener('input', upd); upd();
+    wrap.appendChild(out);
+    return wrap;
+  }
+
   function imageField(obj, key, label) {
     var preview = h('img', { alt: '', class: 'preview' });
     var empty = h('div', { class: 'preview empty', text: 'Geen afbeelding' });
@@ -162,13 +172,18 @@
     algemeen: { label: 'Algemeen', render: function () {
       var s = data.site;
       return [card('Algemeen', [
-        field(s, 'title', 'Naam van de site', 'text', 'Staat linksboven en in het tabblad van de browser.'),
-        field(s, 'description', 'Korte omschrijving', 'text', 'Voor Google en bij het delen van een link.'),
+        field(s, 'title', 'Naam van de site', 'text', 'Staat linksboven op de pagina.'),
         h('div', { class: 'grid3' }, [field(s, 'tagline1', 'Bovenbalk 1'), field(s, 'tagline2', 'Bovenbalk 2'), field(s, 'tagline3', 'Bovenbalk 3')]),
         field(s, 'shop_url', 'Link naar de shop', 'url', 'Gebruikt voor “Shop” in het menu.'),
         h('div', { class: 'grid2' }, [field(s, 'facebook', 'Facebook', 'url'), field(s, 'instagram', 'Instagram', 'url')]),
         h('div', { class: 'grid2' }, [field(s, 'email', 'E-mailadres', 'email'), field(s, 'website', 'Website', 'url')])
-      ])];
+      ]), card('Vindbaar in Google', [
+        field(s, 'seo_title', 'Titel in Google', 'text', 'Leeg laten = “' + s.title + ' | Grappige onderwijsshirts voor docenten”. Houd hem onder de 60 tekens en noem waar de site over gaat.'),
+        counted(field(s, 'description', 'Omschrijving in Google', 'textarea', 'De tekst onder de titel in de zoekresultaten. Ideaal: 120 tot 160 tekens.'), 160),
+        field(s, 'canonical', 'Vaste adres van de site', 'url', 'Bijvoorbeeld https://whjdsv.nl/ als dat straks het adres wordt. Leeg laten = het adres waarop de site nu draait.'),
+        imageField(s, 'share_image', 'Afbeelding bij het delen (optioneel)'),
+        field(s, 'google_verification', 'Google Search Console-code (optioneel)', 'text', 'Kies in Search Console “HTML-tag” en plak de code of de hele regel hier.')
+      ], 'Deze instellingen bepalen hoe de site in Google en bij het delen op WhatsApp, Facebook en LinkedIn verschijnt.')];
     } },
     bovenaan: { label: 'Bovenaan', render: function () {
       var x = data.hero;

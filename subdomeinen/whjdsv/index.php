@@ -24,16 +24,75 @@ function stars(int $n): string
     return $o . '</span>';
 }
 $v = @filemtime(__DIR__ . '/assets/style.css') ?: 1;
+
+// --- Vindbaarheid ---
+$base = site_url($s);
+$pageTitle = $s['seo_title'] !== '' ? $s['seo_title'] : $s['title'] . ' | ' . DEFAULT_SEO_SUFFIX;
+$desc = $s['description'] !== '' ? $s['description'] : DEFAULT_DESCRIPTION;
+$shareImg = abs_url($s['share_image'] !== '' ? $s['share_image'] : 'assets/img/og-image.png', $base);
+$sameAs = array_values(array_filter([$s['facebook'], $s['instagram'], $s['shop_url']]));
+$ld = [
+    '@context' => 'https://schema.org',
+    '@graph' => [
+        array_filter([
+            '@type' => 'Organization',
+            '@id' => $base . '#organisatie',
+            'name' => $s['title'],
+            'url' => $base,
+            'logo' => $base . 'assets/img/logo.png',
+            'email' => $s['email'] ?: null,
+            'sameAs' => $sameAs ?: null,
+        ]),
+        [
+            '@type' => 'WebSite',
+            '@id' => $base . '#website',
+            'name' => $s['title'],
+            'url' => $base,
+            'inLanguage' => 'nl-NL',
+            'publisher' => ['@id' => $base . '#organisatie'],
+        ],
+        [
+            '@type' => 'ItemList',
+            'name' => $c['shirts_section']['heading'],
+            'itemListElement' => array_map(fn($sh, $i) => array_filter([
+                '@type' => 'ListItem',
+                'position' => $i + 1,
+                'name' => $sh['title'],
+                'url' => $sh['link'] ?: null,
+                'image' => abs_url($sh['img'], $base) ?: null,
+            ]), $shirts, array_keys($shirts)),
+        ],
+    ],
+];
 ?><!DOCTYPE html>
 <html lang="nl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?= e($s['title']) ?></title>
-<meta name="description" content="<?= e($s['description']) ?>">
-<meta property="og:title" content="<?= e($s['title']) ?>">
-<meta property="og:description" content="<?= e($s['description']) ?>">
-<?php if ($slides): ?><meta property="og:image" content="<?= e($slides[0]['img']) ?>"><?php endif; ?>
+<title><?= e($pageTitle) ?></title>
+<meta name="description" content="<?= e($desc) ?>">
+<link rel="canonical" href="<?= e($base) ?>">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<?php if ($s['google_verification'] !== ''): ?><meta name="google-site-verification" content="<?= e($s['google_verification']) ?>">
+<?php endif; ?>
+<meta name="theme-color" content="#1A1A1A">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="<?= e($s['title']) ?>">
+<meta property="og:title" content="<?= e($pageTitle) ?>">
+<meta property="og:description" content="<?= e($desc) ?>">
+<meta property="og:url" content="<?= e($base) ?>">
+<?php if ($shareImg): ?><meta property="og:image" content="<?= e($shareImg) ?>">
+<?php if ($s['share_image'] === ''): ?><meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<?php endif; ?>
+<meta name="twitter:image" content="<?= e($shareImg) ?>">
+<?php endif; ?>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="<?= e($pageTitle) ?>">
+<meta name="twitter:description" content="<?= e($desc) ?>">
+<script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
+<link rel="apple-touch-icon" href="assets/img/logo.png">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css?v=<?= $v ?>">
@@ -84,7 +143,7 @@ $v = @filemtime(__DIR__ . '/assets/style.css') ?: 1;
         <div class="slides">
           <?php foreach ($slides as $i => $sl): ?>
           <figure class="slide<?= $i === 0 ? ' is-active' : '' ?>" aria-hidden="<?= $i === 0 ? 'false' : 'true' ?>">
-            <?= maybe_link($sl['link'], '<img src="' . e($sl['img']) . '" alt="' . e($sl['alt']) . '"' . ($i ? ' loading="lazy"' : '') . ' width="500" height="460">') ?>
+            <?= maybe_link($sl['link'], '<img src="' . e($sl['img']) . '" alt="' . e($sl['alt']) . '"' . ($i ? ' loading="lazy"' : ' fetchpriority="high"') . ' width="500" height="460">') ?>
             <?php if ($sl['caption']): ?><figcaption><?= e($sl['caption']) ?></figcaption><?php endif; ?>
           </figure>
           <?php endforeach; ?>

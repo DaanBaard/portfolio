@@ -1,3 +1,15 @@
+v04 (20-12-2026)
+- Beter vindbaar in Google: duidelijkere titel en omschrijving, canonical-adres,
+  robots.txt, sitemap.xml (met de foto's), structured data (organisatie,
+  website en de lijst met shirts) en een nette deelafbeelding voor WhatsApp,
+  Facebook en LinkedIn.
+- In het beheer (Algemeen → Vindbaar in Google): titel en omschrijving voor
+  Google met tekenteller, vaste adres van de site, eigen deelafbeelding en de
+  Google Search Console-code.
+- De oude, korte omschrijving van WordPress wordt eenmalig vervangen.
+- .htaccess: altijd https, comprimeren en cachen, beheer en interne bestanden
+  niet in Google.
+
 v03 (17-12-2026)
 - Shoplinks van de shirts werken weer. Spreadshop gebruikt een nieuw linkformaat
   (/naam-A<id> in plaats van /naam?idea=<id>); bestaande links worden bij het
