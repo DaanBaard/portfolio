@@ -1,4 +1,4 @@
-whjdsv.nl — eenvoudige site met beheer (versie v05)
+whjdsv.nl — eenvoudige site met beheer (versie v06)
 ====================================================
 
 Wat is dit?
@@ -84,5 +84,10 @@ Vindbaarheid (Google)
 - Meld de site aan bij Google Search Console (search.google.com/search-console):
   kies "URL-voorvoegsel", vul het adres in, kies "HTML-tag" en plak de code in het
   beheer (Algemeen → Vindbaar in Google). Dien daarna sitemap.xml in.
-- Komt de site straks op whjdsv.nl te staan? Vul dan bij "Vaste adres van de site"
-  https://whjdsv.nl/ in, zodat Google maar één adres onthoudt.
+- whjdsv.nl en whjdsv.gitaarwinkels.com: Google moet één adres als "het" adres
+  zien. Zolang whjdsv.nl doorstuurt naar whjdsv.gitaarwinkels.com: laat "Vaste
+  adres" leeg en zorg dat de doorverwijzing permanent (301) is.
+  Wil je whjdsv.nl als hoofdadres? Laat whjdsv.nl dan in je hosting naar dezelfde
+  map wijzen (/whjdsv.gitaarwinkels.com) in plaats van door te sturen, vul bij
+  "Vaste adres" https://whjdsv.nl/ in en laat het subdomein doorsturen naar
+  whjdsv.nl. Nooit allebei naar elkaar laten doorsturen (dan ontstaat een lus).

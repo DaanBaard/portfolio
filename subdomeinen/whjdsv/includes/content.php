@@ -5,8 +5,14 @@
 require_once __DIR__ . '/../config.php';
 
 const CONTENT_FILE = DATA_DIR . '/content.json';
-const DEFAULT_DESCRIPTION = 'Grappige t-shirts en rompertjes voor docenten en leraren, met uitspraken die iedereen in het onderwijs herkent. Uit liefde voor het onderwijs.';
-const DEFAULT_SEO_SUFFIX = 'Grappige onderwijsshirts voor docenten';
+// Gekozen zoektermen (Daan, 20-12-2026): docent kleding, onderwijs kleding, onderwijs shirts,
+// juffen meesters kleding, juf, meester.
+const DEFAULT_DESCRIPTION = 'Docent kleding met een knipoog: onderwijs shirts en rompertjes voor juffen, meesters en iedereen in het onderwijs, met uitspraken die je herkent uit de klas.';
+const DEFAULT_SEO_TITLE = 'Onderwijs shirts en kleding voor juf en meester | whjdsv';
+const OLD_DESCRIPTIONS = [
+    'Waar heb je dat shirt vandaan? Hier dus!',
+    'Grappige t-shirts en rompertjes voor docenten en leraren, met uitspraken die iedereen in het onderwijs herkent. Uit liefde voor het onderwijs.',
+];
 
 function e($s): string
 {
@@ -45,7 +51,7 @@ function default_content(): array
             'tagline2' => 'leerklimaat verantwoord',
             'tagline3' => '100% onderwijsproof',
             'shop_url' => $shop,
-            'email' => 'info@whjdsv.nl',
+            'email' => '',
             'website' => 'https://whjdsv.nl',
             'facebook' => 'https://www.facebook.com/people/Waar-heb-je-dat-shirt-vandaan/',
             'instagram' => 'https://www.instagram.com/whjdsv.nl',
@@ -226,9 +232,18 @@ function load_content(): array
     $changed = fix_shop_links($c);
     $changed = fix_old_images($c) || $changed;
     // De oude omschrijving van WordPress was te kort voor Google: eenmalig vervangen.
-    if ($c['site']['description'] === 'Waar heb je dat shirt vandaan? Hier dus!') {
+    if (in_array($c['site']['description'], OLD_DESCRIPTIONS, true)) {
         $c['site']['description'] = DEFAULT_DESCRIPTION;
         $changed = true;
+    }
+    // Daan wil zijn e-mailadres niet meer op de site (20-12-2026): eenmalig weghalen.
+    $flag = DATA_DIR . '/.email-verwijderd';
+    if (!is_file($flag)) {
+        if ($c['site']['email'] === 'info@whjdsv.nl') {
+            $c['site']['email'] = '';
+            $changed = true;
+        }
+        @file_put_contents($flag, date('c'));
     }
     if ($changed) save_content($c);
     return $c;

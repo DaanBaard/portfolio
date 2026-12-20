@@ -178,7 +178,7 @@
         h('div', { class: 'grid2' }, [field(s, 'facebook', 'Facebook', 'url'), field(s, 'instagram', 'Instagram', 'url')]),
         h('div', { class: 'grid2' }, [field(s, 'email', 'E-mailadres', 'email'), field(s, 'website', 'Website', 'url')])
       ]), card('Vindbaar in Google', [
-        field(s, 'seo_title', 'Titel in Google', 'text', 'Leeg laten = “' + s.title + ' | Grappige onderwijsshirts voor docenten”. Houd hem onder de 60 tekens en noem waar de site over gaat.'),
+        field(s, 'seo_title', 'Titel in Google', 'text', 'Leeg laten = “Onderwijs shirts en kleding voor juf en meester | whjdsv”. Houd hem onder de 60 tekens en gebruik je zoektermen: docent kleding, onderwijs shirts, juf, meester.'),
         counted(field(s, 'description', 'Omschrijving in Google', 'textarea', 'De tekst onder de titel in de zoekresultaten. Ideaal: 120 tot 160 tekens.'), 160),
         field(s, 'canonical', 'Vaste adres van de site', 'url', 'Bijvoorbeeld https://whjdsv.nl/ als dat straks het adres wordt. Leeg laten = het adres waarop de site nu draait.'),
         imageField(s, 'share_image', 'Afbeelding bij het delen (optioneel)'),

@@ -27,7 +27,7 @@ $v = @filemtime(__DIR__ . '/assets/style.css') ?: 1;
 
 // --- Vindbaarheid ---
 $base = site_url($s);
-$pageTitle = $s['seo_title'] !== '' ? $s['seo_title'] : $s['title'] . ' | ' . DEFAULT_SEO_SUFFIX;
+$pageTitle = $s['seo_title'] !== '' ? $s['seo_title'] : DEFAULT_SEO_TITLE;
 $desc = $s['description'] !== '' ? $s['description'] : DEFAULT_DESCRIPTION;
 $shareImg = abs_url($s['share_image'] !== '' ? $s['share_image'] : 'assets/img/og-image.png', $base);
 $sameAs = array_values(array_filter([$s['facebook'], $s['instagram'], $s['shop_url']]));
@@ -38,6 +38,8 @@ $ld = [
             '@type' => 'Organization',
             '@id' => $base . '#organisatie',
             'name' => $s['title'],
+            'alternateName' => 'whjdsv',
+            'description' => $desc,
             'url' => $base,
             'logo' => $base . 'assets/img/logo.png',
             'email' => $s['email'] ?: null,
@@ -49,6 +51,7 @@ $ld = [
             'name' => $s['title'],
             'url' => $base,
             'inLanguage' => 'nl-NL',
+            'description' => $desc,
             'publisher' => ['@id' => $base . '#organisatie'],
         ],
         [
@@ -229,6 +232,7 @@ $ld = [
         <?php if ($s['instagram']): ?><a href="<?= e($s['instagram']) ?>" target="_blank" rel="noopener" aria-label="Instagram"><?= icon('instagram', 20) ?></a><?php endif; ?>
       </div>
     </div>
+    <?php if ($s['email'] || $s['website']): ?>
     <div>
       <h2><?= e($c['footer']['contact_heading']) ?></h2>
       <ul class="contact">
@@ -236,6 +240,7 @@ $ld = [
         <?php if ($s['website']): ?><li><span class="ci"><?= icon('globe', 16) ?></span><a href="<?= e($s['website']) ?>"><?= e(preg_replace('~/$~', '', $s['website'])) ?></a></li><?php endif; ?>
       </ul>
     </div>
+    <?php endif; ?>
   </div>
   <p class="copyright">© <?= date('Y') ?> <?= e($s['tagline1'] ?: $s['title']) ?></p>
 </footer>

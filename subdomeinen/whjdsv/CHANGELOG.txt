@@ -1,3 +1,11 @@
+v06 (20-12-2026)
+- E-mailadres van de site gehaald (footer en de gegevens voor Google). Wil je
+  het terug, vul het dan weer in bij Algemeen; het blijft dan staan.
+- Het blok rechts onderaan verdwijnt als er geen e-mail en geen website is.
+- Titel en omschrijving voor Google gebruiken de gekozen zoektermen (docent
+  kleding, onderwijs shirts, juf, meester). Een eigen titel of omschrijving in
+  het beheer gaat altijd voor.
+
 v05 (20-12-2026)
 - De foto's van de oude WordPress-site staan nu op de site zelf (assets/oud/).
   Ze laadden niet voor iedereen, omdat de hosting bezoekers van whjdsv.nl eerst
