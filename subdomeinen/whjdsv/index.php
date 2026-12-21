@@ -30,7 +30,7 @@ $base = site_url($s);
 $pageTitle = $s['seo_title'] !== '' ? $s['seo_title'] : DEFAULT_SEO_TITLE;
 $desc = $s['description'] !== '' ? $s['description'] : DEFAULT_DESCRIPTION;
 $shareImg = abs_url($s['share_image'] !== '' ? $s['share_image'] : 'assets/img/og-image.png', $base);
-$sameAs = array_values(array_filter([$s['facebook'], $s['instagram'], $s['shop_url']]));
+$sameAs = array_values(array_filter([$s['instagram'], $s['shop_url']]));
 $ld = [
     '@context' => 'https://schema.org',
     '@graph' => [
@@ -109,7 +109,6 @@ $ld = [
     <span><?= e($s['tagline2']) ?></span>
     <span><?= e($s['tagline3']) ?></span>
     <span class="topbar-social">
-      <?php if ($s['facebook']): ?><a href="<?= e($s['facebook']) ?>" target="_blank" rel="noopener" aria-label="Facebook"><?= icon('facebook', 17) ?></a><?php endif; ?>
       <?php if ($s['instagram']): ?><a href="<?= e($s['instagram']) ?>" target="_blank" rel="noopener" aria-label="Instagram"><?= icon('instagram', 17) ?></a><?php endif; ?>
     </span>
   </div>
@@ -228,7 +227,6 @@ $ld = [
       <h2><?= e($c['footer']['heading']) ?></h2>
       <?= paragraphs($c['footer']['text']) ?>
       <div class="footer-social">
-        <?php if ($s['facebook']): ?><a href="<?= e($s['facebook']) ?>" target="_blank" rel="noopener" aria-label="Facebook"><?= icon('facebook', 20) ?></a><?php endif; ?>
         <?php if ($s['instagram']): ?><a href="<?= e($s['instagram']) ?>" target="_blank" rel="noopener" aria-label="Instagram"><?= icon('instagram', 20) ?></a><?php endif; ?>
       </div>
     </div>

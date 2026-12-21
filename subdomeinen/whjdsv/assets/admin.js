@@ -175,7 +175,7 @@
         field(s, 'title', 'Naam van de site', 'text', 'Staat linksboven op de pagina.'),
         h('div', { class: 'grid3' }, [field(s, 'tagline1', 'Bovenbalk 1'), field(s, 'tagline2', 'Bovenbalk 2'), field(s, 'tagline3', 'Bovenbalk 3')]),
         field(s, 'shop_url', 'Link naar de shop', 'url', 'Gebruikt voor “Shop” in het menu.'),
-        h('div', { class: 'grid2' }, [field(s, 'facebook', 'Facebook', 'url'), field(s, 'instagram', 'Instagram', 'url')]),
+        field(s, 'instagram', 'Instagram', 'url'),
         h('div', { class: 'grid2' }, [field(s, 'email', 'E-mailadres', 'email'), field(s, 'website', 'Website', 'url')])
       ]), card('Vindbaar in Google', [
         field(s, 'seo_title', 'Titel in Google', 'text', 'Leeg laten = “Onderwijs shirts en kleding voor juf en meester | whjdsv”. Houd hem onder de 60 tekens en gebruik je zoektermen: docent kleding, onderwijs shirts, juf, meester.'),

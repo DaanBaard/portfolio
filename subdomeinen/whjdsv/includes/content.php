@@ -53,7 +53,6 @@ function default_content(): array
             'shop_url' => $shop,
             'email' => '',
             'website' => 'https://whjdsv.nl',
-            'facebook' => 'https://www.facebook.com/people/Waar-heb-je-dat-shirt-vandaan/',
             'instagram' => 'https://www.instagram.com/whjdsv.nl',
         ],
         'hero' => [
@@ -107,7 +106,7 @@ function schema(): array
     return [
         'site' => ['title' => 'text', 'seo_title' => 'text', 'description' => 'text', 'canonical' => 'url', 'share_image' => 'img',
             'google_verification' => 'token', 'tagline1' => 'text', 'tagline2' => 'text', 'tagline3' => 'text',
-            'shop_url' => 'url', 'email' => 'email', 'website' => 'url', 'facebook' => 'url', 'instagram' => 'url'],
+            'shop_url' => 'url', 'email' => 'email', 'website' => 'url', 'instagram' => 'url'],
         'hero' => ['heading' => 'text', 'text' => 'textarea', 'button_text' => 'text', 'button_link' => 'url'],
         'slides[]' => ['id' => 'id', 'img' => 'img', 'alt' => 'text', 'caption' => 'text', 'link' => 'url'],
         'shirts_section' => ['heading' => 'text', 'text' => 'textarea'],

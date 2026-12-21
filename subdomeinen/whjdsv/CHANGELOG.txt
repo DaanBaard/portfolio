@@ -1,3 +1,7 @@
+v07 (21-12-2026)
+- Facebook-koppelingen verwijderd: geen Facebook-icoon meer bovenaan en in de
+  footer, niet meer in de gegevens voor Google en geen Facebook-veld in het beheer.
+
 v06 (20-12-2026)
 - E-mailadres van de site gehaald (footer en de gegevens voor Google). Wil je
   het terug, vul het dan weer in bij Algemeen; het blijft dan staan.

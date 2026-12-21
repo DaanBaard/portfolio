@@ -1,4 +1,4 @@
-whjdsv.nl — eenvoudige site met beheer (versie v06)
+whjdsv.nl — eenvoudige site met beheer (versie v07)
 ====================================================
 
 Wat is dit?
@@ -64,7 +64,7 @@ Na 5 foute pogingen wordt inloggen 10 minuten geblokkeerd voor dat IP-adres.
 Wat kun je in het beheer aanpassen?
 -----------------------------------
 Algemeen   naam van de site, de drie teksten in de bovenbalk, link naar de shop,
-           Facebook, Instagram, e-mail, website; en "Vindbaar in Google": titel,
+           Instagram, e-mail, website; en "Vindbaar in Google": titel,
            omschrijving, vast adres, deelafbeelding, Search Console-code
 Bovenaan   kop, tekst en knop; de wisselende foto's rechtsboven (toevoegen,
            volgorde, onderschrift, link)
