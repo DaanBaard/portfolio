@@ -6,7 +6,7 @@
  */
 declare(strict_types=1);
 
-const APP_VERSION = 'portfoliov13';
+const APP_VERSION = 'portfoliov14';
 define('APP_ROOT', dirname(__DIR__));
 define('DATA_DIR', APP_ROOT . '/data');
 define('UPLOAD_DIR', APP_ROOT . '/uploads');
@@ -181,6 +181,23 @@ function la_count(): int
 {
     $v = db()->query("SELECT value FROM settings WHERE key = '" . LA_COUNTER_KEY . "'")->fetchColumn();
     return $v === false ? 0 : (int) $v;
+}
+
+/** Bezoekersteller in de voet: sleutel in de tabel settings. */
+const VISITOR_COUNTER_KEY = 'visitor_count';
+
+function visitor_count(): int
+{
+    $st = db()->prepare('SELECT value FROM settings WHERE key = ?');
+    $st->execute([VISITOR_COUNTER_KEY]);
+    return (int) $st->fetchColumn();
+}
+
+function count_visit(): void
+{
+    db()->prepare("INSERT INTO settings(key, value) VALUES(?, '1')
+                   ON CONFLICT(key) DO UPDATE SET value = CAST(value AS INTEGER) + 1")
+        ->execute([VISITOR_COUNTER_KEY]);
 }
 
 const BLOG_INTRO = 'Artikelen over onderwijs, bouwen en wat er verder in me opkomt.';

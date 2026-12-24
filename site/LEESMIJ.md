@@ -1,4 +1,4 @@
-# Portfolio Daan van Veen — portfoliov13
+# Portfolio Daan van Veen — portfoliov14
 
 Portfolio in de stijl van "Zwitsers raster" (versie 12), met een eigen beheeromgeving.
 Geen database-server nodig: alles staat in één SQLite-bestand.
@@ -78,6 +78,13 @@ voor het laatst is bijgewerkt. De pagina ververst zichzelf elke minuut; met *Nu 
 - De datum is die van de laatste wijziging op GitHub (elke wijziging op main wordt automatisch gepubliceerd).
 - De uitkomsten worden kort bewaard in `data/status-cache.json` (sites eens per minuut, GitHub eens per 10 minuten).
 - De pagina staat niet in zoekmachines en er staat geen link naar op de site. Wil je hem in je portfolio, voeg dan een item met link `status/` toe.
+
+## Bezoekersteller
+
+Rechtsonder in de voet staat het aantal bezoekers. Een browser telt hooguit één keer per dag mee, op de homepage en het blog.
+De tools en het statusoverzicht tonen de stand wel, maar tellen niet mee. Bekende bots worden overgeslagen.
+De teller (`teller.php`) bewaart alleen een getal in de database (instelling `visitor_count`), geen IP-adressen en geen cookies;
+in de browser van de bezoeker staat alleen de datum waarop hij voor het laatst is geteld.
 
 ## Vindbaarheid (SEO)
 

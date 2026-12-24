@@ -63,5 +63,6 @@ function tool_end(array $scripts): void
     foreach ($scripts as $src) {
         echo '<script src="' . e($base . $src) . '?v=' . TOOLS_ASSET_VERSION . '" defer></script>' . "\n";
     }
-    page_end();
+    // De tools beloven dat er niets wordt verstuurd; daarom tellen deze pagina's niet mee voor de bezoekersteller.
+    page_end(false);
 }

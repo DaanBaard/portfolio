@@ -241,7 +241,7 @@ function admin_head(string $title, bool $nav = true, string $extraHead = ''): vo
 <title><?= e($title) ?> — Beheer</title>
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css?v=4">
+<link rel="stylesheet" href="../assets/style.css?v=5">
 <link rel="stylesheet" href="../assets/admin.css?v=5">
 <script src="../assets/admin.js?v=4" defer></script>
 <?= $extraHead ?>
