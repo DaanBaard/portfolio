@@ -6,7 +6,7 @@
  */
 declare(strict_types=1);
 
-const APP_VERSION = 'portfoliov14';
+const APP_VERSION = 'portfoliov15';
 define('APP_ROOT', dirname(__DIR__));
 define('DATA_DIR', APP_ROOT . '/data');
 define('UPLOAD_DIR', APP_ROOT . '/uploads');
@@ -154,6 +154,18 @@ SQL);
         }
         $pdo->exec("INSERT OR REPLACE INTO settings(key, value) VALUES('migration_learning_agility', '1')");
     }
+
+    // portfoliov15: de bezoekersteller begint op VISITOR_START (één keer; daarna telt hij gewoon door).
+    $done = $pdo->query("SELECT value FROM settings WHERE key = 'migration_visitor_start'")->fetchColumn();
+    if ($done === false) {
+        $pdo->exec('BEGIN IMMEDIATE');
+        // Bij gelijktijdige bezoeken zet alleen het eerste verzoek de beginstand.
+        if ($pdo->exec("INSERT OR IGNORE INTO settings(key, value) VALUES('migration_visitor_start', '1')") === 1) {
+            $pdo->prepare('INSERT OR REPLACE INTO settings(key, value) VALUES(?, ?)')
+                ->execute([VISITOR_COUNTER_KEY, (string) VISITOR_START]);
+        }
+        $pdo->exec('COMMIT');
+    }
 }
 
 /** Oude externe adressen van de tools → het pad op deze site, of null als het geen tool-adres is. */
@@ -185,6 +197,7 @@ function la_count(): int
 
 /** Bezoekersteller in de voet: sleutel in de tabel settings. */
 const VISITOR_COUNTER_KEY = 'visitor_count';
+const VISITOR_START = 323451;
 
 function visitor_count(): int
 {

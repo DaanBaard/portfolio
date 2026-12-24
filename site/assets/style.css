@@ -92,8 +92,10 @@ a.tile:hover { background: var(--ink); color: var(--paper); }
 .foot-text { grid-column: span 6; }
 .foot-links { grid-column: span 6; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 20px; }
 .foot-links a { border-bottom: 1px solid var(--ink); }
-.foot-count { grid-column: 1 / -1; justify-self: end; margin: 0; border: 2px solid var(--ink); background: var(--paper); padding: 6px 10px; }
+.foot-count { position: relative; cursor: help; grid-column: 1 / -1; justify-self: end; margin: 0; border: 2px solid var(--ink); background: var(--paper); padding: 6px 10px; }
 .foot-count b { margin-left: 6px; font-weight: 500; color: var(--red-text); }
+.foot-tip { position: absolute; right: calc(100% + 10px); top: -2px; border: 2px solid var(--ink); padding: 6px 10px; background: var(--ink); color: var(--paper); white-space: nowrap; visibility: hidden; }
+.foot-count:hover .foot-tip, .foot-count:focus .foot-tip { visibility: visible; }
 
 
 /* Blog — homepage-afdeling en blogpagina's */
