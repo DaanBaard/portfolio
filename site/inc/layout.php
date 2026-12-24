@@ -20,7 +20,7 @@ function page_start(string $title, string $description, string $extraHead = ''):
 <link rel="icon" href="<?= e($base) ?>assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="<?= e($base) ?>apple-touch-icon.png">
 <link rel="preload" href="<?= e($base) ?>assets/fonts/inter-tight-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="<?= e($base) ?>assets/style.css?v=5">
+<link rel="stylesheet" href="<?= e($base) ?>assets/style.css?v=6">
 <link rel="alternate" type="application/rss+xml" title="<?= e(setting('header_name')) ?> — Blog" href="<?= e($base) ?>blog/rss.php">
 <?= $extraHead ?>
 </head>
@@ -145,7 +145,7 @@ function page_end(bool $countVisit = true): void
       <a href="<?= e($l['url']) ?>" rel="me noopener"><?= e($l['label']) ?></a>
     <?php endforeach; ?>
   </span>
-  <p class="foot-count">Bezoekers <b id="bezoekers" data-teller="<?= e($base) ?>teller.php"><?= number_format(visitor_count(), 0, ',', '.') ?></b></p>
+  <p class="foot-count" tabindex="0" aria-describedby="bezoekers-tip">Bezoekers <b id="bezoekers" data-teller="<?= e($base) ?>teller.php"><?= number_format(visitor_count(), 0, ',', '.') ?></b><span class="foot-tip" id="bezoekers-tip" role="tooltip">echt? zo veel?</span></p>
 </footer>
 </div>
 <?php if ($countVisit): ?><script src="<?= e($base) ?>assets/teller.js?v=1" defer></script>

@@ -1,4 +1,4 @@
-# Portfolio Daan van Veen — portfoliov14
+# Portfolio Daan van Veen — portfoliov15
 
 Portfolio in de stijl van "Zwitsers raster" (versie 12), met een eigen beheeromgeving.
 Geen database-server nodig: alles staat in één SQLite-bestand.
@@ -81,7 +81,8 @@ voor het laatst is bijgewerkt. De pagina ververst zichzelf elke minuut; met *Nu 
 
 ## Bezoekersteller
 
-Rechtsonder in de voet staat het aantal bezoekers. Een browser telt hooguit één keer per dag mee, op de homepage en het blog.
+Rechtsonder in de voet staat het aantal bezoekers, geteld vanaf 323.451 (`VISITOR_START` in `inc/bootstrap.php`).
+Met de muis erop (of een tik op mobiel) verschijnt "echt? zo veel?". Een browser telt hooguit één keer per dag mee, op de homepage en het blog.
 De tools en het statusoverzicht tonen de stand wel, maar tellen niet mee. Bekende bots worden overgeslagen.
 De teller (`teller.php`) bewaart alleen een getal in de database (instelling `visitor_count`), geen IP-adressen en geen cookies;
 in de browser van de bezoeker staat alleen de datum waarop hij voor het laatst is geteld.
