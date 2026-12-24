@@ -9,4 +9,5 @@ header('Content-Type: text/plain; charset=utf-8');
 echo "User-agent: *\n";
 echo "Disallow: " . site_path() . "beheer/\n";
 echo "Disallow: " . site_path() . "tools/learning-agility/teller.php\n";
+echo "Disallow: " . site_path() . "teller.php\n";
 echo "\nSitemap: " . site_url('sitemap.xml') . "\n";

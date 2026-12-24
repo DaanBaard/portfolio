@@ -29,4 +29,4 @@ site_header(sections(), false); ?>
     <div class="prose"><?= render_body($p['body']) ?></div>
   </article>
 </main>
-<?php page_end();
+<?php page_end(false);
