@@ -478,7 +478,10 @@ button {
   border-radius: 8px;
 }
 
-.composer-footer button:hover, .modal-footer #modal-close:hover { background: var(--paper); }
+/* Kleurbolletjes zijn ook knoppen, maar blijven rond. */
+.composer-footer .swatch { padding: 0; border: 1px solid rgba(43,51,40,0.15); border-radius: 50%; }
+
+.composer-footer button:not(.swatch):hover, .modal-footer #modal-close:hover { background: var(--paper); }
 
 /* ---------- Colour swatches ---------- */
 .color-swatches {
