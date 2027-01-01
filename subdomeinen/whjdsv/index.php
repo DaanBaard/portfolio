@@ -110,8 +110,9 @@ if ($faq) {
 <meta name="twitter:title" content="<?= e($pageTitle) ?>">
 <meta name="twitter:description" content="<?= e($desc) ?>">
 <script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
-<link rel="apple-touch-icon" href="assets/img/logo.png">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css?v=<?= $v ?>">
 </head>
@@ -134,7 +135,7 @@ if ($faq) {
   <div class="wrap hero-grid">
     <div class="hero-left">
       <div class="brand-row">
-        <a class="brand" href="#home"><?= e($s['title']) ?></a>
+        <a class="brand" href="#home"><img class="brand-logo" src="assets/img/logo-klein.png" alt="Logo whjdsv" width="64" height="64"><span><?= e($s['title']) ?></span></a>
         <?php if ($s['instagram']): ?><a class="brand-heart" href="<?= e($s['instagram']) ?>" target="_blank" rel="noopener" aria-label="Volg ons op Instagram"><?= icon('heart', 24) ?></a><?php endif; ?>
       </div>
       <nav class="mainnav" aria-label="Hoofdmenu">

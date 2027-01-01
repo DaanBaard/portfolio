@@ -63,7 +63,7 @@ $v = @filemtime(__DIR__ . '/assets/admin.js') ?: 1;
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Beheer · whjdsv.nl</title>
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="stylesheet" href="assets/admin.css?v=<?= $v ?>">
 </head>
 <body>

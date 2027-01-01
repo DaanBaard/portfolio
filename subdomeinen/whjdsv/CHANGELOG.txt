@@ -1,3 +1,8 @@
+v09 (01-01-2027)
+- Het officiële whjdsv-logo staat linksboven naast de naam van de site, is de
+  favicon (favicon.ico, icon-192.png, apple-touch-icon.png) en staat in de
+  deelafbeelding en in de gegevens voor Google.
+
 v08 (01-01-2027)
 - Nieuw blok "Cadeau voor juf, meester of collega" met cadeau-ideeën
   (eindejaarscadeau, kerstcadeau, relatiegeschenk, outfit voor studiedag of
