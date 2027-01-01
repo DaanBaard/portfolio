@@ -1,0 +1,14 @@
+# Blokkeer directe toegang tot gevoelige bestanden
+<FilesMatch "^(config\.php|config\.sample\.php|db\.sql|README\.md)$">
+    Require all denied
+</FilesMatch>
+
+# Verberg mapinhoud
+Options -Indexes
+
+# Voorkom dat browsers het MIME-type "raden" (helpt tegen bepaalde XSS-varianten)
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "same-origin"
+</IfModule>

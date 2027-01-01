@@ -1,0 +1,4 @@
+# Bestanden hier mogen nooit direct via de browser opgevraagd worden.
+# Alles loopt via file.php, dat controleert of de bijlage van de
+# ingelogde gebruiker is.
+Require all denied
