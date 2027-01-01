@@ -29,6 +29,7 @@ const STATUS_SITES = [
     'whjdsv'    => ['https://whjdsv.gitaarwinkels.com/', 'subdomeinen/whjdsv'],
     'Huub'      => ['https://huub.gitaarwinkels.com/', 'subdomeinen/huub'],
     'Jitse'     => ['https://jitse.gitaarwinkels.com/', 'subdomeinen/jitse'],
+    'Loof'      => ['https://notes.gitaarwinkels.com/', 'subdomeinen/notes'],
 ];
 
 function status_cache_file(): string

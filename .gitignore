@@ -11,3 +11,10 @@ subdomeinen/*/data/*
 subdomeinen/*/uploads/*
 !subdomeinen/*/uploads/.htaccess
 !subdomeinen/*/uploads/index.php
+# Loof: wachtwoorden, bijlagen en back-upstatus staan alleen op de server
+subdomeinen/notes/config.php
+subdomeinen/notes/storage/*
+!subdomeinen/notes/storage/.htaccess
+!subdomeinen/notes/storage/uploads/
+subdomeinen/notes/storage/uploads/*
+!subdomeinen/notes/storage/uploads/.gitkeep
