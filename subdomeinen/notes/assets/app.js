@@ -427,6 +427,26 @@
     return card;
   }
 
+  // Tekstvakken laten meegroeien met de tekst. Moderne browsers doen dit
+  // zelf via "field-sizing: content" in de css; dit is voor de andere.
+  if (!CSS.supports('field-sizing', 'content')) {
+    document.querySelectorAll('#composer-content, #modal-content').forEach((el) => {
+      const grow = () => {
+        el.style.minHeight = '';
+        const max = parseFloat(getComputedStyle(el).maxHeight) || Infinity;
+        el.style.minHeight = Math.min(el.scrollHeight, max) + 'px';
+      };
+      el.addEventListener('input', grow);
+      // Ook bij openen, maximaliseren en een andere vensterbreedte.
+      let width = 0;
+      new ResizeObserver(() => {
+        if (el.clientWidth === width) return;
+        width = el.clientWidth;
+        if (width) grow();
+      }).observe(el);
+    });
+  }
+
   // ---------------- Composer ----------------
   const composerCollapsed = document.getElementById('composer-collapsed');
   const composerExpanded = document.getElementById('composer-expanded');
