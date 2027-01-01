@@ -178,9 +178,9 @@
         field(s, 'instagram', 'Instagram', 'url'),
         h('div', { class: 'grid2' }, [field(s, 'email', 'E-mailadres', 'email'), field(s, 'website', 'Website', 'url')])
       ]), card('Vindbaar in Google', [
-        field(s, 'seo_title', 'Titel in Google', 'text', 'Leeg laten = “Onderwijs shirts en kleding voor juf en meester | whjdsv”. Houd hem onder de 60 tekens en gebruik je zoektermen: docent kleding, onderwijs shirts, juf, meester.'),
+        field(s, 'seo_title', 'Titel in Google', 'text', 'Leeg laten = “Onderwijs kleding en cadeaus voor juf en meester | whjdsv”. Houd hem onder de 60 tekens en gebruik je zoektermen: onderwijs kleding, cadeau, juf, meester.'),
         counted(field(s, 'description', 'Omschrijving in Google', 'textarea', 'De tekst onder de titel in de zoekresultaten. Ideaal: 120 tot 160 tekens.'), 160),
-        field(s, 'canonical', 'Vaste adres van de site', 'url', 'Bijvoorbeeld https://whjdsv.nl/ als dat straks het adres wordt. Leeg laten = het adres waarop de site nu draait.'),
+        field(s, 'canonical', 'Vaste adres van de site', 'url', 'Vul https://whjdsv.nl/ in zodra whjdsv.nl bij Mijndomein aan deze site gekoppeld is (niet eerder). Andere adressen, zoals het subdomein, sturen bezoekers en Google dan permanent door naar dit adres. Leeg laten = het adres waarop de site nu draait.'),
         imageField(s, 'share_image', 'Afbeelding bij het delen (optioneel)'),
         field(s, 'google_verification', 'Google Search Console-code (optioneel)', 'text', 'Kies in Search Console “HTML-tag” en plak de code of de hele regel hier.')
       ], 'Deze instellingen bepalen hoe de site in Google en bij het delen op WhatsApp, Facebook en LinkedIn verschijnt.')];
@@ -213,6 +213,27 @@
             field(i, 'link', 'Link naar dit shirt in de shop', 'url')
           ]; }
         })], 'Alleen zichtbare shirts met een foto komen op de site. Open een shirt om het te bewerken.')];
+    } },
+    cadeaus: { label: 'Cadeaus', render: function () {
+      var g = data.gifts;
+      return [card('Blok “Cadeau voor juf, meester of collega”', [
+        field(g, 'heading', 'Kop'),
+        field(g, 'text', 'Tekst', 'textarea', 'Noem hier de woorden waarop mensen zoeken, zoals kerstcadeau, eindejaarscadeau of relatiegeschenk.'),
+        h('div', { class: 'grid2' }, [field(g, 'button_text', 'Tekst op de knop'), field(g, 'button_link', 'Link van de knop', 'url')])
+      ]), card('Cadeau-ideeën', [list(data.gift_ideas, {
+        title: function (i) { return i.title; },
+        addLabel: '+ Idee toevoegen',
+        create: function () { return { id: uid(), title: '', text: '' }; },
+        fields: function (i) { return [field(i, 'title', 'Titel'), field(i, 'text', 'Tekst', 'textarea')]; }
+      })], 'Laat je alle ideeën weg en de kop leeg, dan verdwijnt het blok van de site.')];
+    } },
+    vragen: { label: 'Vragen', render: function () {
+      return [card('Veelgestelde vragen', [list(data.faq, {
+        title: function (i) { return i.question; },
+        addLabel: '+ Vraag toevoegen',
+        create: function () { return { id: uid(), question: '', answer: '' }; },
+        fields: function (i) { return [field(i, 'question', 'Vraag'), field(i, 'answer', 'Antwoord', 'textarea')]; }
+      })], 'Staan onderaan de pagina en gaan ook als vraag en antwoord naar Google.')];
     } },
     over: { label: 'Over', render: function () {
       var a = data.about;

@@ -1,3 +1,15 @@
+v08 (01-01-2027)
+- Nieuw blok "Cadeau voor juf, meester of collega" met cadeau-ideeën
+  (eindejaarscadeau, kerstcadeau, relatiegeschenk, outfit voor studiedag of
+  teamuitje, kraamcadeau). Bewerken in het beheer onder Cadeaus.
+- Nieuw: veelgestelde vragen onderaan, ook als vraag en antwoord voor Google.
+  Bewerken onder Vragen.
+- Titel en omschrijving voor Google met de nieuwe zoektermen (onderwijs kleding,
+  cadeaus, kadootjes, kerstcadeau, eindejaarscadeau, relatiegeschenk).
+- Vast adres ingevuld (bijv. https://whjdsv.nl/)? Dan sturen andere adressen,
+  zoals whjdsv.gitaarwinkels.com, bezoekers en Google permanent door (301).
+- Bevat ook v07: Facebook-koppelingen verwijderd.
+
 v07 (21-12-2026)
 - Facebook-koppelingen verwijderd: geen Facebook-icoon meer bovenaan en in de
   footer, niet meer in de gegevens voor Google en geen Facebook-veld in het beheer.

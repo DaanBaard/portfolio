@@ -5,11 +5,12 @@
 require_once __DIR__ . '/../config.php';
 
 const CONTENT_FILE = DATA_DIR . '/content.json';
-// Gekozen zoektermen (Daan, 20-12-2026): docent kleding, onderwijs kleding, onderwijs shirts,
-// juffen meesters kleding, juf, meester.
-const DEFAULT_DESCRIPTION = 'Docent kleding met een knipoog: onderwijs shirts en rompertjes voor juffen, meesters en iedereen in het onderwijs, met uitspraken die je herkent uit de klas.';
-const DEFAULT_SEO_TITLE = 'Onderwijs shirts en kleding voor juf en meester | whjdsv';
+// Gekozen zoektermen (Daan, 20-12-2026 en 1-1-2027): docent kleding, onderwijs kleding, onderwijs shirts,
+// juffen meesters kleding, juf, meester, kerstcadeau, relatiegeschenk, eindejaarscadeau, kadootje voor juf of meester.
+const DEFAULT_DESCRIPTION = 'Onderwijs shirts en kadootjes voor juffen, meesters en collega\'s. Leuk als kerstcadeau, eindejaarscadeau of relatiegeschenk voor iedereen in het onderwijs.';
+const DEFAULT_SEO_TITLE = 'Onderwijs kleding en cadeaus voor juf en meester | whjdsv';
 const OLD_DESCRIPTIONS = [
+    'Docent kleding met een knipoog: onderwijs shirts en rompertjes voor juffen, meesters en iedereen in het onderwijs, met uitspraken die je herkent uit de klas.',
     'Waar heb je dat shirt vandaan? Hier dus!',
     'Grappige t-shirts en rompertjes voor docenten en leraren, met uitspraken die iedereen in het onderwijs herkent. Uit liefde voor het onderwijs.',
 ];
@@ -92,12 +93,49 @@ function default_content(): array
                 ['img' => $old . '2025/03/pinterest1-1-2.png', 'alt' => 'Een romper met de tekst: "Heeft u de cijfers al?"', 'link' => $shop],
             ],
         ],
+        'gifts' => default_gifts($shop),
+        'gift_ideas' => default_gift_ideas(),
+        'faq' => default_faq(),
         'footer' => [
             'heading' => 'Waar heb je dat shirt vandaan?',
             'text' => 'Waar heb je dat kekke shirt vandaan? Nou hier dus!',
             'contact_heading' => 'En wel hierom',
         ],
     ];
+}
+
+/** Nieuw in v08: blok met cadeau-ideeën en veelgestelde vragen (ook voor bestaande sites). */
+function default_gifts(string $shop = 'https://whjdsv.myspreadshop.nl/'): array
+{
+    return [
+        'heading' => 'Cadeau voor juf, meester of collega',
+        'text' => 'Op zoek naar een leuk kadootje voor de juf of meester, een kerstcadeau voor het team of een relatiegeschenk voor iemand in het onderwijs? Een shirt met een uitspraak die iedereen herkent uit de klas is altijd raak.',
+        'button_text' => 'Bekijk alle shirts',
+        'button_link' => rtrim($shop, '/') . '/all',
+    ];
+}
+
+function default_gift_ideas(): array
+{
+    $ideas = [
+        ['Eindejaarscadeau voor juf of meester', 'Een bedankje van ouders of de klas aan het eind van het schooljaar: een shirt dat de juf of meester echt gaat dragen.'],
+        ['Kerstcadeau voor het team', 'Verras je collega’s met kerst met een shirt dat iedereen in de personeelskamer herkent.'],
+        ['Relatiegeschenk voor het onderwijs', 'Voor directeuren, schoolleiders en managers die hun team of relaties iets persoonlijks willen geven, met humor uit het onderwijs.'],
+        ['Outfit voor studiedag of teamuitje', 'Samen in hetzelfde shirt naar de studiedag, de sportdag of het teamuitje.'],
+        ['Kraamcadeau voor een collega', 'Een rompertje met “Juf?” of “Heeft u de cijfers al?” voor de kleinste van een collega.'],
+    ];
+    return array_map(fn($x) => ['id' => new_id(), 'title' => $x[0], 'text' => $x[1]], $ideas);
+}
+
+function default_faq(): array
+{
+    $faq = [
+        ['Waar kan ik de shirts bestellen?', 'In de webshop van whjdsv op Spreadshop (whjdsv.myspreadshop.nl). Daar kies je het model, de kleur en de maat en reken je af.'],
+        ['Is een shirt een leuk cadeau voor de juf of meester?', 'Zeker. De teksten komen recht uit de klas, zoals “Het stond niet in Magister!” en “Krijgen we de powerpoint?”. Een persoonlijk kadootje voor de juf of meester, als eindejaarscadeau of gewoon tussendoor.'],
+        ['Kan ik shirts bestellen voor het hele team?', 'Ja, je bestelt in de webshop gewoon meerdere shirts. Handig als kerstcadeau, relatiegeschenk of als outfit voor een studiedag of teamuitje.'],
+        ['Voor wie is deze onderwijs kleding bedoeld?', 'Voor iedereen in het onderwijs: juffen, meesters, docenten, onderwijsassistenten, directeuren en managers. En met de rompertjes ook voor de allerkleinsten.'],
+    ];
+    return array_map(fn($x) => ['id' => new_id(), 'question' => $x[0], 'answer' => $x[1]], $faq);
 }
 
 /** Velden per onderdeel: naam => type (text, textarea, url, img, int, bool). */
@@ -114,6 +152,9 @@ function schema(): array
             'rating' => 'int', 'link' => 'url', 'visible' => 'bool'],
         'about' => ['label' => 'text', 'heading' => 'text', 'text' => 'textarea', 'block1_title' => 'text', 'block1_text' => 'textarea',
             'block2_title' => 'text', 'block2_text' => 'textarea', 'images' => 'about_images'],
+        'gifts' => ['heading' => 'text', 'text' => 'textarea', 'button_text' => 'text', 'button_link' => 'url'],
+        'gift_ideas[]' => ['id' => 'id', 'title' => 'text', 'text' => 'textarea'],
+        'faq[]' => ['id' => 'id', 'question' => 'text', 'answer' => 'textarea'],
         'footer' => ['heading' => 'text', 'text' => 'textarea', 'contact_heading' => 'text'],
     ];
 }
@@ -228,7 +269,15 @@ function load_content(): array
         return default_content();
     }
     $c = sanitize_content($data);
-    $changed = fix_shop_links($c);
+    $changed = false;
+    // Onderdelen die er in een oudere versie nog niet waren, krijgen de standaardinhoud.
+    foreach (['gifts' => fn() => default_gifts($c['site']['shop_url'] ?: 'https://whjdsv.myspreadshop.nl/'), 'gift_ideas' => 'default_gift_ideas', 'faq' => 'default_faq'] as $k => $make) {
+        if (!array_key_exists($k, $data)) {
+            $c[$k] = $make();
+            $changed = true;
+        }
+    }
+    $changed = fix_shop_links($c) || $changed;
     $changed = fix_old_images($c) || $changed;
     // De oude omschrijving van WordPress was te kort voor Google: eenmalig vervangen.
     if (in_array($c['site']['description'], OLD_DESCRIPTIONS, true)) {
@@ -337,4 +386,26 @@ function abs_url(string $path, string $base): string
 {
     if ($path === '' || preg_match('~^https?://~i', $path)) return $path;
     return $base . ltrim($path, '/');
+}
+
+/**
+ * Staat er een vast adres (canonical) ingevuld, dan gaan bezoekers op een ander adres
+ * (het subdomein, waarhebjedatshirtvandaan.nl, www.) met een permanente doorverwijzing (301)
+ * daarheen. Een kortlevend cookie voorkomt een eindeloze lus als het vaste adres zelf
+ * nog terugverwijst naar dit adres.
+ */
+function redirect_to_canonical(array $site): void
+{
+    $canon = trim($site['canonical'] ?? '');
+    if ($canon === '' || PHP_SAPI === 'cli' || !in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)) return;
+    $want = strtolower((string)parse_url($canon, PHP_URL_HOST));
+    $host = strtolower(preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST'] ?? ''));
+    if ($want === '' || $host === '' || $host === $want || preg_match('/^(localhost|127\.0\.0\.1)$/', $host)) return;
+    if (!empty($_COOKIE['whjdsv_doorverwezen'])) return; // lus: niet nog eens doorsturen
+    setcookie('whjdsv_doorverwezen', '1', ['expires' => time() + 60, 'path' => '/', 'samesite' => 'Lax']);
+    $uri = $_SERVER['REQUEST_URI'] ?? '/';
+    $dir = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');
+    if ($dir !== '' && str_starts_with($uri, $dir)) $uri = substr($uri, strlen($dir));
+    header('Location: ' . rtrim($canon, '/') . '/' . ltrim($uri, '/'), true, 301);
+    exit;
 }

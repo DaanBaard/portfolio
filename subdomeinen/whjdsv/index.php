@@ -4,6 +4,9 @@ require_once __DIR__ . '/includes/icons.php';
 
 $c = load_content();
 $s = $c['site'];
+redirect_to_canonical($s);
+$ideas = array_values(array_filter($c['gift_ideas'], fn($x) => $x['title'] !== ''));
+$faq = array_values(array_filter($c['faq'], fn($x) => $x['question'] !== '' && $x['answer'] !== ''));
 $shirts = array_values(array_filter($c['shirts'], fn($x) => $x['visible'] && $x['img'] !== ''));
 $slides = array_values(array_filter($c['slides'], fn($x) => $x['img'] !== ''));
 
@@ -38,7 +41,7 @@ $ld = [
             '@type' => 'Organization',
             '@id' => $base . '#organisatie',
             'name' => $s['title'],
-            'alternateName' => 'whjdsv',
+            'alternateName' => ['whjdsv', 'whjdsv.nl'],
             'description' => $desc,
             'url' => $base,
             'logo' => $base . 'assets/img/logo.png',
@@ -67,6 +70,18 @@ $ld = [
         ],
     ],
 ];
+if ($faq) {
+    $ld['@graph'][] = [
+        '@type' => 'FAQPage',
+        '@id' => $base . '#vragen',
+        'inLanguage' => 'nl-NL',
+        'mainEntity' => array_map(fn($q) => [
+            '@type' => 'Question',
+            'name' => $q['question'],
+            'acceptedAnswer' => ['@type' => 'Answer', 'text' => preg_replace('/\s+/u', ' ', $q['answer'])],
+        ], $faq),
+    ];
+}
 ?><!DOCTYPE html>
 <html lang="nl">
 <head>
@@ -129,6 +144,7 @@ $ld = [
           <li><a href="#over">Over</a></li>
           <?php if ($s['shop_url']): ?><li><a href="<?= e($s['shop_url']) ?>" target="_blank" rel="noopener">Shop</a></li><?php endif; ?>
           <li><a href="#hip">Hip</a></li>
+          <?php if ($ideas): ?><li><a href="#cadeau">Cadeaus</a></li><?php endif; ?>
         </ul>
       </nav>
       <div class="hero-text" id="inhoud">
@@ -193,6 +209,25 @@ $ld = [
     </div>
   </section>
 
+  <?php if ($ideas || $c['gifts']['heading'] !== ''): ?>
+  <section class="gifts" id="cadeau">
+    <div class="wrap">
+      <h2 class="section-title"><?= e($c['gifts']['heading']) ?></h2>
+      <div class="section-intro"><?= paragraphs($c['gifts']['text']) ?></div>
+      <?php if ($ideas): ?>
+      <ul class="gift-grid">
+        <?php foreach ($ideas as $g): ?>
+        <li class="gift"><?= icon('gift', 28) ?><h3><?= e($g['title']) ?></h3><?= paragraphs($g['text']) ?></li>
+        <?php endforeach; ?>
+      </ul>
+      <?php endif; ?>
+      <?php if ($c['gifts']['button_text'] && $c['gifts']['button_link']): ?>
+        <p class="gift-cta"><a class="btn btn-yellow" href="<?= e($c['gifts']['button_link']) ?>"<?= ext($c['gifts']['button_link']) ?>><?= e($c['gifts']['button_text']) ?> <?= icon('cart', 14) ?></a></p>
+      <?php endif; ?>
+    </div>
+  </section>
+  <?php endif; ?>
+
   <section class="about" id="over">
     <div class="wrap about-grid">
       <div class="collage">
@@ -219,6 +254,20 @@ $ld = [
       </div>
     </div>
   </section>
+
+  <?php if ($faq): ?>
+  <section class="faq" id="vragen">
+    <div class="wrap faq-wrap">
+      <h2 class="section-title">Veelgestelde vragen</h2>
+      <?php foreach ($faq as $i => $q): ?>
+      <details class="faq-item"<?= $i === 0 ? ' open' : '' ?>>
+        <summary><h3><?= e($q['question']) ?></h3></summary>
+        <div class="faq-answer"><?= paragraphs($q['answer']) ?></div>
+      </details>
+      <?php endforeach; ?>
+    </div>
+  </section>
+  <?php endif; ?>
 </main>
 
 <footer class="footer">
